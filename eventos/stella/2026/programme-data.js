@@ -83,6 +83,9 @@ if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Carla Azenha")){
 if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Joana Gomes")){
   window.STELLA_2026.exhibitors.push(["Joana Gomes","Panquecas chinesas","Wheelcake","8 dezembro","1 mesa"]);
 }
+if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Cabrita")){
+  window.STELLA_2026.exhibitors.push(["Cabrita","Peças em gesso perfumado","Gessence","5 e 6 dezembro","1 mesa por dia"]);
+}
 window.STELLA_2026.exhibitors.sort((a,b)=>a[0].localeCompare(b[0],"pt"));
 
 // Retratos e cartaz oficiais enviados para esta edição.
