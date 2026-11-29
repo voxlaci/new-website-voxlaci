@@ -241,7 +241,7 @@
     const search = document.querySelector('#market-search');
     search.placeholder = L[lang].search; search.setAttribute('aria-label', L[lang].searchLabel);
     const stats = document.querySelectorAll('.market-stats b');
-    if (stats[0]) stats[0].textContent = '68';
+    if (stats[0]) stats[0].textContent = '71';
     if (stats[1]) stats[1].textContent = '180';
     document.title = lang === 'pt' ? 'STELLA Festival 2026 | Cascais | VoxLaci' : 'STELLA Festival 2026 | Cascais | VoxLaci';
     renderAll();
