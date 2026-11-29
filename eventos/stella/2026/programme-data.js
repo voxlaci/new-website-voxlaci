@@ -80,6 +80,9 @@ window.STELLA_2026.exhibitors=window.STELLA_2026.exhibitors.map(item=>
 if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Carla Azenha")){
   window.STELLA_2026.exhibitors.push(["Carla Azenha","Bijuteria e acessórios","Coração de Tinta","12 e 13 dezembro","1 mesa por dia"]);
 }
+if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Joana Gomes")){
+  window.STELLA_2026.exhibitors.push(["Joana Gomes","Panquecas chinesas","Wheelcake","8 dezembro","1 mesa"]);
+}
 window.STELLA_2026.exhibitors.sort((a,b)=>a[0].localeCompare(b[0],"pt"));
 
 // Retratos e cartaz oficiais enviados para esta edição.
