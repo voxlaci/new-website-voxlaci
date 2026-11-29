@@ -86,6 +86,9 @@ if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Joana Gomes")){
 if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Cabrita")){
   window.STELLA_2026.exhibitors.push(["Cabrita","Peças em gesso perfumado","Gessence","5 e 6 dezembro","1 mesa por dia"]);
 }
+if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="David Azevedo")){
+  window.STELLA_2026.exhibitors.push(["David Azevedo","Peças utilitárias em 3D","Kairós 3D","6 e 8 dezembro","1 mesa por dia"]);
+}
 window.STELLA_2026.exhibitors.sort((a,b)=>a[0].localeCompare(b[0],"pt"));
 
 // Retratos e cartaz oficiais enviados para esta edição.
