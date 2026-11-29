@@ -78,7 +78,7 @@ window.STELLA_2026.exhibitors=window.STELLA_2026.exhibitors.map(item=>
     : item
 );
 if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Carla Azenha")){
-  window.STELLA_2026.exhibitors.push(["Carla Azenha","Bijuteria e acessórios","Coração de Tinta","12 e 13 dezembro","1 mesa por dia"]);
+  window.STELLA_2026.exhibitors.push(["Carla Azenha","Bijuteria, malas e gravatas","Coração de Tinta","12 e 13 dezembro","1 mesa por dia"]);
 }
 if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Joana Gomes")){
   window.STELLA_2026.exhibitors.push(["Joana Gomes","Panquecas chinesas","Wheelcake","8 dezembro","1 mesa"]);
