@@ -14,3 +14,7 @@
 
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
+/27voices
+  X-Robots-Tag: noindex, nofollow, noarchive
+/27voices/*
+  X-Robots-Tag: noindex, nofollow, noarchive
