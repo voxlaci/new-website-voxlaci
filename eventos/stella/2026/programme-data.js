@@ -74,23 +74,29 @@ workshops:[{date:{pt:"5 dezembro · 09:00–11:30",en:"5 December · 09:00–11:
 exhibitors:[["Adelina Martins","Quadros feitos com linhas e alfinetes","Entre Laços Portugal"],["Alexandra Llansol","Bijuteria","XAto"],["Ana Cardoso","Artigos em serapilheira e juta","Flor de Linha"],["Ana Castanheira","Porta-chaves e decoração","Família 3D"],["Ana Paula Dias","Almofadas terapêuticas","Infinity by Ana Dias"],["Ana Pimenta","Bijuteria",""],["Ana Rodrigues","Artigos em tecido","Bazar da Anita"],["Ana Severo","Peças em gesso perfumado",""],["Ana Silva","Cerâmica",""],["Anabela Marques","Trabalhos em palhinha com crochê","Para ti de Mim"],["Ângela Barros","Imagens feitas em crochê","Maria Angelina"],["Beatriz Carvalho","Quadros em pintura e gesso",""],["Bruna Lopes","Brincos em massa Fimo","K&B Alma Design"],["Carla Leal","Velas aromáticas e peças em resina",""],["Celisa Carvalho","Trabalhos com panos africanos","Pintidipo"],["Cláudia Brito","Tecidos e costura criativa","Casinha de Trapos"],["Cristiane Ribeiro","Doces regionais da Madeira","Tartuga"],["Cristina Barros","Lembranças originais de Natal",""],["Cristina Carreira","Trabalhos em patchwork",""],["Cristina Rodrigues","Bijuteria","Amor'a"],["Cristina Silva","Trabalhos em feltro",""],["Diana Belo","Velas em pó cerâmico",""],["Diana Padeiro","Têxteis bordados",""],["Dina Narciso","Cosméticos e velas artesanais","Dinarc"],["Dora Barros","Trabalhos em tricô","As Malhas da Rezoirinha"],["Esperança e Vicente Castro","Crepes e tostas",""],["Filomena Ferreira","Peças de antiguidades",""],["Fundação TLG + Associação Casa da Índia","Gastronomia indiana",""],["Glória Almeida","Artigos em feltro","Fofuras da Glória"],["Graça Campelo","Papelaria personalizada","Pikiti"],["Helena David","Acessórios em macramé para crianças e adultos","Handmade By Lena David"],["Helena Espírito Santo","Caixas de madeira pintadas","Caixas e Caixinhas"],["Isaura Silva","Artigos em lã","O Atelier da Isaura"],["Isilda Leitão","Caixas forradas em tecido","Detalhes By IVL"],["Janaína Batista","Macramé","By Jana"],["Jéssica Mendes","Amigurumis","JessM"],["Joana Patarrana","Artigos em 3D","Majoli"],["João Rodrigues","Malas e bijuteria","Myssac"],["Luciana Monteiro","Roupa de criança e senhora em malha/tricô",""],["Lúcia Bernardes","Roupa e acessórios de criança",""],["Mafalda Santos","Adereços de moda e pinturas faciais","Bijou"],["Magda Silva","Perfumes, velas e cosméticos","Chogan"],["Maria Eduarda David","Costura e decoração","Chicken Chick"],["Maria Paula Rocha","Casinhas iluminadas de Natal",""],["Maria Souza","Bolachas e salgados",""],["Mariana Cipriano","Bijuteria e artigos 3D",""],["Mário Rocha","Artigos para oferta em 3D","PlasticaMente3D"],["Moniky","Sopa e salgados",""],["Nádia Pauleta","Pintura e escultura em pedras",""],["Natália Clara","Sabonetes naturais","SaboArte"],["Olinda Oliveira","Peças de roupa bordadas","Atelier com Alma"],["Paula Cordas","Peças decorativas","Arte com Luz"],["Paula Duarte","Doces e bolos sem glúten","Sociedade Dentada"],["Paula Marques","Acessórios e bijuteria","Paula Creation"],["Paula Pires","Cadernos e agendas artesanais","Luso Inspiration"],["Pollyana de Souza","Malas em crochê, decoração e acessórios",""],["Regina Lopes","Bijuteria em biscuit","Arte com Amor"],["Rita Agapito","Revenda de produtos O Boticário — perfumaria, cosmética e produtos de beleza.","NUANCE","5 e 6 dezembro","1 mesa por dia"],["Silvia Nogueira","Arranjos de flores de Natal",""],["Susana Mil-Homens","Perfumes naturais",""],["Tânia Afonso","Artigos de costura",""],["Tânia Piedade","Artigos em malha",""],["Tatiane Silva","Peças em 3D","Dupla 3D"],["Teresa Miguel","Gravação em madeira 3D",""],["Vanessa Santos","Canecas personalizadas",""],["Vera Henriques","Produtos esotéricos","Mother Moon"],["VoxLaci","Tecnologia, tablets, sweatshirts e gadgets",""]]};
 
 // Reservas atualizadas do Mercado de Natal.
-window.STELLA_2026.exhibitors=window.STELLA_2026.exhibitors.map(item=>
-  item[0]==="Magda Silva"
-    ? ["Magda Silva","Perfumes, velas e cosmética","Chogan","8, 12 e 13 dezembro","1 mesa por dia"]
-    : item
-);
-if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Carla Azenha")){
-  window.STELLA_2026.exhibitors.push(["Carla Azenha","Bijuteria, malas e gravatas","Coração de Tinta","12 e 13 dezembro","1 mesa por dia"]);
-}
-if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Joana Gomes")){
-  window.STELLA_2026.exhibitors.push(["Joana Gomes","Panquecas chinesas","Wheelcake","8 dezembro","1 mesa"]);
-}
-if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="Cabrita")){
-  window.STELLA_2026.exhibitors.push(["Cabrita","Peças em gesso perfumado","Gessence","5 e 6 dezembro","1 mesa por dia"]);
-}
-if(!window.STELLA_2026.exhibitors.some(item=>item[0]==="David Azevedo")){
-  window.STELLA_2026.exhibitors.push(["David Azevedo","Peças utilitárias em 3D","Kairós 3D","6 e 8 dezembro","1 mesa por dia"]);
-}
+window.STELLA_2026.marketStatus={
+  exhibitors:71,
+  reservedTableDays:185,
+  totalTableDays:186,
+  availableTableDays:1,
+  availability:{"5":1,"6":0,"8":0,"12":0,"13":0},
+  whatsapp:"https://wa.me/351925075186?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20se%20a%20%C3%BAltima%20mesa%20dispon%C3%ADvel%20para%205%20de%20dezembro%20no%20Mercado%20de%20Natal%20STELLA%202026%20ainda%20est%C3%A1%20dispon%C3%ADvel."
+};
+const officialExhibitors=new Map([
+  ["Rita Agapito",["Rita Agapito","Perfumaria, cosmética e produtos de beleza","O Boticário","5 e 6 dezembro","1 mesa por dia",["5","6"]]],
+  ["Carla Azenha",["Carla Azenha","Bijuteria e acessórios","Coração de Tinta","12 e 13 dezembro","1 mesa por dia",["12","13"]]],
+  ["David Azevedo",["David Azevedo","Peças utilitárias em 3D","Kairós 3D","6 e 8 dezembro","1 mesa por dia",["6","8"]]],
+  ["Nídia Cabrita",["Nídia Cabrita","Peças em gesso perfumado","Gessence","5 e 6 dezembro","1 mesa por dia",["5","6"]]],
+  ["Joana Gomes",["Joana Gomes","Panquecas chinesas","Wheelcake","8 dezembro","1 mesa",["8"]]],
+  ["Magda Silva",["Magda Silva","Perfumes, velas e cosmética","Chogan","8, 12 e 13 dezembro","1 mesa por dia",["8","12","13"]]]
+]);
+const withdrawnExhibitors=new Set(["Isabel Pimenta","Lurdes Castelo"]);
+window.STELLA_2026.exhibitors=window.STELLA_2026.exhibitors
+  .filter(item=>!withdrawnExhibitors.has(item[0]))
+  .map(item=>item[0]==="Cabrita"?officialExhibitors.get("Nídia Cabrita"):(officialExhibitors.get(item[0])||item));
+officialExhibitors.forEach((item,name)=>{
+  if(!window.STELLA_2026.exhibitors.some(current=>current[0]===name))window.STELLA_2026.exhibitors.push(item);
+});
 window.STELLA_2026.exhibitors.sort((a,b)=>a[0].localeCompare(b[0],"pt"));
 
 // Retratos e cartaz oficiais enviados para esta edição.
