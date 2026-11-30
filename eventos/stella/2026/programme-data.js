@@ -83,6 +83,7 @@ window.STELLA_2026.marketStatus={
   whatsapp:"https://wa.me/351925075186?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20se%20a%20%C3%BAltima%20mesa%20dispon%C3%ADvel%20para%205%20de%20dezembro%20no%20Mercado%20de%20Natal%20STELLA%202026%20ainda%20est%C3%A1%20dispon%C3%ADvel."
 };
 const officialExhibitors=new Map([
+  ["Esperança e Vicente Castro",["Esperança e Vicente Castro","Crepes, tostas e hot-dogs",""]],
   ["Rita Agapito",["Rita Agapito","Perfumaria, cosmética e produtos de beleza","O Boticário","5 e 6 dezembro","1 mesa por dia",["5","6"]]],
   ["Carla Azenha",["Carla Azenha","Bijuteria e acessórios","Coração de Tinta","12 e 13 dezembro","1 mesa por dia",["12","13"]]],
   ["David Azevedo",["David Azevedo","Peças utilitárias em 3D","Kairós 3D","6 e 8 dezembro","1 mesa por dia",["6","8"]]],
