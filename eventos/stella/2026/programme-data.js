@@ -1,7 +1,7 @@
 /* STELLA 2026 — fonte única de conteúdos públicos. Edite este ficheiro para atualizar a página. */
 (function(){
 const A="/public/stella/2026/",B="/public/images/stella/2026/",T="https://shorturl.at/uGOtI";
-const market={time:"10:00–18:00",title:{pt:"Mercado de Natal STELLA",en:"STELLA Christmas Market"},artist:{pt:"35 expositores por dia · 71 expositores no total · entrada livre",en:"35 exhibitors per day · 71 exhibitors in total · free admission",es:"35 expositores por día · 71 expositores en total · entrada libre",fr:"35 exposants par jour · 71 exposants au total · entrée libre",it:"35 espositori al giorno · 71 espositori in totale · ingresso libero",zh:"每天35位参展商 · 共71位参展商 · 免费入场"},venue:{pt:"Mercado interior",en:"Indoor market"},price:{pt:"Entrada livre",en:"Free admission"},description:{pt:"O mercado interior do STELLA reúne 71 expositores ao longo dos cinco dias do Festival, com 35 expositores em cada dia, entre artesanato, presentes, gastronomia, moda, decoração e projetos criativos. A entrada é livre.",en:"STELLA’s indoor market brings together 71 exhibitors across the five Festival days, with 35 exhibitors each day, spanning crafts, gifts, food, fashion, decoration and independent creative projects. Admission is free."},image:A+"mercado_natal.png?v=71",category:"market",status:"confirmed"};
+const market={time:"10:00–18:00",title:{pt:"Mercado de Natal STELLA",en:"STELLA Christmas Market"},artist:{pt:"72 expositores no total · mercado esgotado · entrada livre",en:"72 exhibitors in total · market sold out · free admission",es:"72 expositores en total · mercado agotado · entrada libre",fr:"72 exposants au total · marché complet · entrée libre",it:"72 espositori in totale · mercato esaurito · ingresso libero",zh:"共72位参展商 · 市集展位已满 · 免费入场"},venue:{pt:"Mercado interior",en:"Indoor market"},price:{pt:"Entrada livre",en:"Free admission"},description:{pt:"O mercado interior do STELLA reúne 72 expositores ao longo dos cinco dias do Festival, entre artesanato, presentes, gastronomia, moda, decoração e projetos criativos. As 186 mesas-dia estão reservadas e o mercado está esgotado. A entrada é livre.",en:"STELLA’s indoor market brings together 72 exhibitors across the five Festival days, spanning crafts, gifts, food, fashion, decoration and independent creative projects. All 186 table-days are reserved and the market is sold out. Admission is free."},image:A+"mercado_natal.png?v=72",category:"market",status:"confirmed"};
 const marketDay8={...market,venue:{pt:"MERCADO INTERIOR · Cantinho da Nossa Senhora",en:"INDOOR MARKET · Cantinho da Nossa Senhora"}};
 window.STELLA_2026={
 days:[{id:"2026-12-05",label:{pt:"5 dezembro",en:"5 December"}},{id:"2026-12-06",label:{pt:"6 dezembro",en:"6 December"}},{id:"2026-12-08",label:{pt:"8 dezembro",en:"8 December"}},{id:"2026-12-12",label:{pt:"12 dezembro",en:"12 December"}},{id:"2026-12-13",label:{pt:"13 dezembro",en:"13 December"}}],
@@ -75,15 +75,16 @@ exhibitors:[["Adelina Martins","Quadros feitos com linhas e alfinetes","Entre La
 
 // Reservas atualizadas do Mercado de Natal.
 window.STELLA_2026.marketStatus={
-  exhibitors:71,
-  reservedTableDays:185,
+  exhibitors:72,
+  reservedTableDays:186,
   totalTableDays:186,
-  availableTableDays:1,
-  availability:{"5":1,"6":0,"8":0,"12":0,"13":0},
-  whatsapp:"https://wa.me/351925075186?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20se%20a%20%C3%BAltima%20mesa%20dispon%C3%ADvel%20para%205%20de%20dezembro%20no%20Mercado%20de%20Natal%20STELLA%202026%20ainda%20est%C3%A1%20dispon%C3%ADvel."
+  availableTableDays:0,
+  availability:{"5":0,"6":0,"8":0,"12":0,"13":0},
+  whatsapp:"https://wa.me/351925075186"
 };
 const officialExhibitors=new Map([
   ["Esperança e Vicente Castro",["Esperança e Vicente Castro","Crepes, tostas e hot-dogs",""]],
+  ["Gonçalo Silva",["Gonçalo Silva","Projetos em 3D","","5 dezembro","1 mesa",["5"]]],
   ["Rita Agapito",["Rita Agapito","Perfumaria, cosmética e produtos de beleza","O Boticário","5 e 6 dezembro","1 mesa por dia",["5","6"]]],
   ["Carla Azenha",["Carla Azenha","Bijuteria e acessórios","Coração de Tinta","12 e 13 dezembro","1 mesa por dia",["12","13"]]],
   ["David Azevedo",["David Azevedo","Peças utilitárias em 3D","Kairós 3D","6 e 8 dezembro","1 mesa por dia",["6","8"]]],
