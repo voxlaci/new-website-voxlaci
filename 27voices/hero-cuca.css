@@ -1,0 +1,51 @@
+.hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: center;
+  place-content: unset;
+  text-align: left;
+  padding: 60px clamp(20px, 5vw, 72px);
+  background: radial-gradient(circle at 35% 20%, #1b3d6c, var(--navy) 62%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+.hero-cuca {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 520px);
+  height: min(78vh, 760px);
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid #d8aa4d88;
+  box-shadow: 0 28px 80px #0008;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    min-height: 860px;
+    display: block;
+    padding: 52px 20px 390px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    margin: auto;
+  }
+
+  .hero-cuca {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(86vw, 410px);
+    height: 370px;
+    object-position: center 18%;
+    border-bottom: 0;
+  }
+}
