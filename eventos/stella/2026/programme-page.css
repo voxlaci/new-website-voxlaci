@@ -99,6 +99,65 @@
   margin-bottom: 10px;
 }
 
+.event-share {
+  display: inline-block;
+  position: relative;
+  margin: 14px 0 0 10px;
+  vertical-align: middle;
+}
+
+.event-share summary {
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: 800 .75rem Manrope, sans-serif;
+  letter-spacing: .04em;
+}
+
+.event-share summary::-webkit-details-marker { display: none; }
+
+.event-share-options {
+  position: absolute;
+  z-index: 25;
+  left: 0;
+  top: calc(100% + 7px);
+  display: grid;
+  min-width: 170px;
+  padding: 8px;
+  border: 1px solid #d5c9b4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(7,17,40,.2);
+}
+
+.event-share-options a,
+.event-share-options button {
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #151824;
+  padding: 10px 12px;
+  text-align: left;
+  text-decoration: none;
+  font: 750 .84rem Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.event-share-options a:hover,
+.event-share-options a:focus-visible,
+.event-share-options button:hover,
+.event-share-options button:focus-visible { background: #f0e5cf; outline: none; }
+
+.visual-card .event-share,
+.choir .event-share { color: inherit; }
+
+@media (max-width: 600px) {
+  .event-share { margin-left: 0; }
+  .event-share-options { position: fixed; left: 16px; right: 16px; top: auto; bottom: 18px; }
+}
+
 .detail-link {
   display: inline-block;
   margin-top: 10px;
