@@ -161,7 +161,7 @@
           ${event.summary ? `<p class="event-summary">${safe(tr(event.summary))}</p>` : ''}
           <span class="pill">${safe(tr(event.price) || L[lang].confirmed)}</span>
           <details class="event-details"><summary>${safe(L[lang].more)}</summary><p>${safe(tr(event.description))}</p>${event.category === 'choir' ? `<a class="detail-link" href="/eventos/stella/#stella-choir-day">${safe(I.get(lang,'Conhecer o STELLA Choir Day'))}</a>` : ''}</details>
-          ${event.links ? `<div class="agenda-links">${event.links.map(link => `<a href="${safe(link.url)}" target="_blank" rel="noopener">${safe(link.label)}</a>`).join('')}</div>` : ''}
+          ${event.links ? `<div class="agenda-links">${event.links.map(link => `<a href="${safe(link.url)}" target="_blank" rel="noopener">${safe(tr(link.label))}</a>`).join('')}</div>` : ''}
           ${event.ticketUrl ? `<a class="button gold" href="${event.ticketUrl}" target="_blank" rel="noopener">${L[lang].buy}</a>` : ''}</div>
         </article>`).join('');
   }
