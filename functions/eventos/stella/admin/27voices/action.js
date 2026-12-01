@@ -15,7 +15,7 @@ export async function onRequestPost({request,env}){
  }
  if(b.action==='note'){await env.DB.prepare("UPDATE voices27_applications SET admin_note=?,updated_at=datetime('now') WHERE id=?").bind(sanitize(b.admin_note,3000),ids[0]).run();return json({ok:true})}
  if(b.action==='edit'){
-  const fields=['full_name','nationality','age','city','email','phone','choral_experience','voice_type','musical_info'],sets=[],vals=[];
+  const fields=['full_name','nationality','age','city','email','phone','choral_experience','voice_type','musical_info','video_url'],sets=[],vals=[];
   for(const k of fields)if(Object.prototype.hasOwnProperty.call(b,k)){sets.push(`${k}=?`);vals.push(k==='age'?Number(b[k]):sanitize(b[k],k==='musical_info'?1800:254))}
   if(!sets.length)return json({ok:false,error:'no_changes'},400);vals.push(ids[0]);await env.DB.prepare(`UPDATE voices27_applications SET ${sets.join(',')},updated_at=datetime('now') WHERE id=?`).bind(...vals).run();return json({ok:true});
  }
