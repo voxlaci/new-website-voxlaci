@@ -53,7 +53,7 @@ const rows=[
 ["Sessão da manhã","Morning session","Sesión de mañana","Session du matin","Sessione mattutina","上午场"],
 ["Sessão da tarde","Afternoon session","Sesión de tarde","Session de l’après-midi","Sessione pomeridiana","下午场"],
 ["Capacidade","Capacity","Capacidad","Capacité","Capienza","容量"],
-["10 mesas por sessão · até 2 jovens por mesa","10 tables per session · up to 2 young exhibitors per table","10 mesas por sesión · hasta 2 jóvenes por mesa","10 tables par session · jusqu’à 2 jeunes par table","10 tavoli per sessione · fino a 2 giovani per tavolo","每场10张桌子 · 每桌最多2名青少年"],
+["13 mesas por sessão · até 2 jovens por mesa","13 tables per session · up to 2 young exhibitors per table","13 mesas por sesión · hasta 2 jóvenes por mesa","13 tables par session · jusqu’à 2 jeunes par table","13 tavoli per sessione · fino a 2 giovani per tavolo","每场13张桌子 · 每桌最多2名青少年"],
 ["Valor","Price","Precio","Prix","Prezzo","价格"],
 ["Acompanhe o STELLA","Follow STELLA","Siga STELLA","Suivez STELLA","Segui STELLA","关注 STELLA"],
 ["A programação continua a crescer.","The programme continues to grow.","El programa sigue creciendo.","Le programme continue de s’enrichir.","Il programma continua a crescere.","节目仍在不断丰富。"],
