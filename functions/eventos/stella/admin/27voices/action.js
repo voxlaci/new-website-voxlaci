@@ -6,18 +6,25 @@ export async function onRequestPost({request,env}){
  const marks=ids.map(()=>'?').join(',');
  if(b.action==='delete'){await env.DB.prepare(`DELETE FROM voices27_applications WHERE id IN (${marks})`).bind(...ids).run();return json({ok:true})}
  if(b.action==='status'){
-  const status=['received','reserve','not_selected','selected'].includes(b.status)?b.status:'received';
-  if(status==='selected'){
+  const status=['received','reserve','not_selected','selected','confirmed','withdrawn'].includes(b.status)?b.status:'received';
+  if(status==='selected'||status==='confirmed'){
    const row=await env.DB.prepare('SELECT nationality FROM voices27_applications WHERE id=?').bind(ids[0]).first();
    const other=await env.DB.prepare('SELECT id FROM voices27_applications WHERE nationality=? AND selected=1 AND id<>?').bind(row.nationality,ids[0]).first();if(other)return json({ok:false,error:'country_already_selected'},409);
   }
-  await env.DB.prepare(`UPDATE voices27_applications SET status=?,selected=?,updated_at=datetime('now') WHERE id IN (${marks})`).bind(status,status==='selected'?1:0,...ids).run();return json({ok:true});
+  await env.DB.prepare(`UPDATE voices27_applications SET status=?,selected=?,updated_at=datetime('now') WHERE id IN (${marks})`).bind(status,status==='selected'||status==='confirmed'?1:0,...ids).run();return json({ok:true});
+ }
+ if(b.action==='note'){await env.DB.prepare("UPDATE voices27_applications SET admin_note=?,updated_at=datetime('now') WHERE id=?").bind(sanitize(b.admin_note,3000),ids[0]).run();return json({ok:true})}
+ if(b.action==='edit'){
+  const fields=['full_name','nationality','age','city','email','phone','choral_experience','voice_type','musical_info'],sets=[],vals=[];
+  for(const k of fields)if(Object.prototype.hasOwnProperty.call(b,k)){sets.push(`${k}=?`);vals.push(k==='age'?Number(b[k]):sanitize(b[k],k==='musical_info'?1800:254))}
+  if(!sets.length)return json({ok:false,error:'no_changes'},400);vals.push(ids[0]);await env.DB.prepare(`UPDATE voices27_applications SET ${sets.join(',')},updated_at=datetime('now') WHERE id=?`).bind(...vals).run();return json({ok:true});
  }
  if(b.action==='email'){
   if(!env.RESEND_API_KEY)return json({ok:false,error:'email_not_configured'},500);
   const subject=sanitize(b.subject,200),message=sanitize(b.message,5000);if(!subject||!message)return json({ok:false,error:'missing_message'},400);
   const {results}=await env.DB.prepare(`SELECT * FROM voices27_applications WHERE id IN (${marks})`).bind(...ids).all();
-  const sent=await Promise.allSettled(results.map(a=>sendEmail(env.RESEND_API_KEY,{from:FROM,to:[a.email],reply_to:VOXLACI_EMAIL,subject,html:shell(subject,`<p>${esc(message).replace(/\n/g,'<br>')}</p>${applicationTable(a,a.language)}`)})));
+  const actor=request.headers.get('Cf-Access-Authenticated-User-Email')||'admin';
+  const sent=await Promise.allSettled(results.map(async a=>{const personal=message.replace(/\{\{name\}\}/g,a.full_name.split(/\s+/)[0]).replace(/\{\{country\}\}/g,a.nationality);try{const out=await sendEmail(env.RESEND_API_KEY,{from:FROM,to:[a.email],reply_to:VOXLACI_EMAIL,subject,html:shell(subject,`<p>${esc(personal).replace(/\n/g,'<br>')}</p>${applicationTable(a,a.language)}`)});await env.DB.prepare('INSERT INTO voices27_email_log(application_id,recipient,subject,delivery_status,provider_id,sent_by) VALUES(?,?,?,?,?,?)').bind(a.id,a.email,subject,'sent',out.id||'',actor).run();return out}catch(e){await env.DB.prepare('INSERT INTO voices27_email_log(application_id,recipient,subject,delivery_status,error,sent_by) VALUES(?,?,?,?,?,?)').bind(a.id,a.email,subject,'failed',String(e).slice(0,1000),actor).run();throw e}}));
   return json({ok:true,sent:sent.filter(x=>x.status==='fulfilled').length,failed:sent.filter(x=>x.status==='rejected').length});
  }
  return json({ok:false,error:'unknown_action'},400);
