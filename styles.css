@@ -426,3 +426,14 @@ details.faq-home-item p { margin: 0; padding: 4px 60px 28px 0; color: var(--grey
 /* Turnstile label */
 .turnstile-wrap { display: flex; flex-direction: column; gap: 10px; }
 .turnstile-label { font-size: .85rem; font-weight: 600; color: var(--grey, #555); }
+
+/* 27 Voices — homepage welcome card */
+.casting-welcome-grid .casting-welcome-voices { grid-column: 1 / -1; min-height: 280px; position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(255,215,64,.65); background: #063b9b url('/public/images/27voices/cuca-roseta-europe.jpg') center 34% / cover no-repeat; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+.casting-welcome-grid .casting-welcome-voices::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,rgba(2,15,51,.96) 0%,rgba(2,25,78,.82) 48%,rgba(2,19,62,.24) 100%); }
+.casting-welcome-grid .casting-welcome-voices:hover { background-color: #063b9b; transform: translateY(-5px); }
+.casting-welcome-grid .casting-welcome-voices span { color: #ffd83d; font: 800 1rem Manrope; letter-spacing: .12em; }
+.casting-welcome-grid .casting-welcome-voices b { max-width: 520px; color: #fff; font-size: clamp(1.7rem,4vw,3rem); line-height: .95; letter-spacing: -.03em; }
+.casting-welcome-grid .casting-welcome-voices strong { margin-top: 12px; font: 800 .78rem Manrope; letter-spacing: .1em; color: #ffe36d; }
+.casting-welcome-grid .casting-welcome-voices small { color: #fff; }
+.casting-welcome-grid .casting-welcome-voices em { margin-top: 20px; width: max-content; padding: 10px 14px; background: #ffd83d; color: #071b52; text-shadow: none; font: 800 .72rem Manrope; font-style: normal; text-transform: uppercase; letter-spacing: .08em; }
+@media(max-width:700px) { .casting-welcome-grid .casting-welcome-voices { grid-column: auto; min-height: 300px; background-position: 58% 30%; } .casting-welcome-grid .casting-welcome-voices::before { background: linear-gradient(180deg,rgba(2,15,51,.9) 0%,rgba(2,25,78,.72) 58%,rgba(2,19,62,.38) 100%); } }
