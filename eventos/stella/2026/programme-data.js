@@ -150,10 +150,25 @@ const addDetails=item=>{
   const detail=DETAILS[primary(item.artist)]||DETAILS[primary(item.title)];
   return detail?{...item,description:detail}:item;
 };
+const MINI_TICKET_NOTICE={
+  pt:"Para além da bilheteira online, será possível comprar o bilhete no local, à porta, a partir de 30 minutos antes da hora do concerto, mediante disponibilidade.",
+  en:"In addition to online ticket sales, tickets may be purchased at the door from 30 minutes before the concert, subject to availability.",
+  es:"Además de la venta online, las entradas podrán comprarse en la puerta desde 30 minutos antes del concierto, según disponibilidad.",
+  fr:"En plus de la billetterie en ligne, les billets pourront être achetés sur place, à l’entrée, à partir de 30 minutes avant le concert, sous réserve de disponibilité.",
+  it:"Oltre alla vendita online, i biglietti potranno essere acquistati sul posto, all’ingresso, a partire da 30 minuti prima del concerto, secondo disponibilità.",
+  zh:"除网上售票外，观众也可在音乐会开始前30分钟起于现场入口购票，售完即止。"
+};
+const addMiniTicketNotice=item=>{
+  const description=item.description||{};
+  const clean=(text,language)=>String(text||"").replace(language==="pt"?/ Também será possível adquirir entrada no próprio dia[^.]*\./:/ Tickets will also be available on the day[^.]*\./,"").trim();
+  const translated={};
+  Object.keys(MINI_TICKET_NOTICE).forEach(language=>translated[language]=`${clean(description[language]||description.pt||description.en,language)} ${MINI_TICKET_NOTICE[language]}`.trim());
+  return {...item,description:translated};
+};
 Object.keys(window.STELLA_2026.programme).forEach(day=>{
-  window.STELLA_2026.programme[day]=window.STELLA_2026.programme[day].map(addDetails);
+  window.STELLA_2026.programme[day]=window.STELLA_2026.programme[day].map(addDetails).map(item=>item.category==="mini"?addMiniTicketNotice(item):item);
 });
-window.STELLA_2026.mini=window.STELLA_2026.mini.map(addDetails);
+window.STELLA_2026.mini=window.STELLA_2026.mini.map(addDetails).map(addMiniTicketNotice);
 window.STELLA_2026.community=window.STELLA_2026.community.map(addDetails);
 window.STELLA_2026.workshops=window.STELLA_2026.workshops.map(addDetails);
 
