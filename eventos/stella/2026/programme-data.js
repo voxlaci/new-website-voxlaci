@@ -93,6 +93,8 @@ window.STELLA_2026.marketStatus={
   whatsapp:"https://wa.me/351925075186"
 };
 const officialExhibitors=new Map([
+  ["Cristina Barros",["Cristina Barros","Lembranças originais de Natal","","","1 mesa extra · 8 dezembro"]],
+  ["Carla Leal",["Carla Leal","Velas aromáticas e peças em resina","","","1 mesa extra · 13 dezembro"]],
   ["Ana Severo",["Ana Severo","Peças em gesso perfumado","","5, 6, 8, 12 e 13 dezembro","1 mesa grande + 1 mesa extra por dia",["5","6","8","12","13"]]],
   ["Esperança e Vicente Castro",["Esperança e Vicente Castro","Crepes, tostas e hot-dogs",""]],
   ["Gonçalo Silva",["Gonçalo Silva","Projetos em 3D","","5 dezembro","1 mesa",["5"]]],
