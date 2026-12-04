@@ -1,7 +1,7 @@
 /* STELLA 2026 — fonte única de conteúdos públicos. Edite este ficheiro para atualizar a página. */
 (function(){
 const A="/public/stella/2026/",B="/public/images/stella/2026/",T="https://shorturl.at/uGOtI";
-const market={time:"10:00–18:00",title:{pt:"Mercado de Natal STELLA",en:"STELLA Christmas Market"},artist:{pt:"35 mesas por dia · 72 expositores no total · 186 mesas durante os 5 dias · entrada livre",en:"35 tables per day · 72 exhibitors in total · 186 tables across the 5 days · free admission",es:"35 mesas por día · 72 expositores en total · 186 mesas durante los 5 días · entrada libre",fr:"35 tables par jour · 72 exposants au total · 186 tables sur les 5 jours · entrée libre",it:"35 tavoli al giorno · 72 espositori in totale · 186 tavoli nei 5 giorni · ingresso libero",zh:"每天35张展桌 · 共72位参展商 · 5天共186张展桌 · 免费入场"},venue:{pt:"Mercado interior",en:"Indoor market"},price:{pt:"Entrada livre",en:"Free admission"},description:{pt:"O mercado interior do STELLA disponibiliza 35 mesas por dia e reúne 72 expositores no total, com 186 mesas durante os cinco dias do Festival. O público encontra artesanato, presentes, gastronomia, moda, decoração e projetos criativos. O mercado está esgotado e a entrada é livre.",en:"STELLA’s indoor market provides 35 tables per day and brings together 72 exhibitors in total, with 186 tables across the five Festival days. Visitors will find crafts, gifts, food, fashion, decoration and independent creative projects. The market is sold out and admission is free."},image:A+"mercado_natal.png?v=75",category:"market",status:"confirmed"};
+const market={time:"10:00–18:00",title:{pt:"Mercado de Natal STELLA",en:"STELLA Christmas Market"},artist:{pt:"35 mesas por dia · 72 expositores no total · 196 mesas durante os 5 dias · entrada livre",en:"35 tables per day · 72 exhibitors in total · 196 tables across the 5 days · free admission",es:"35 mesas por día · 72 expositores en total · 196 mesas durante los 5 días · entrada libre",fr:"35 tables par jour · 72 exposants au total · 196 tables sur les 5 jours · entrée libre",it:"35 tavoli al giorno · 72 espositori in totale · 196 tavoli nei 5 giorni · ingresso libero",zh:"每天35张展桌 · 共72位参展商 · 5天共196张展桌 · 免费入场"},venue:{pt:"Mercado interior",en:"Indoor market"},price:{pt:"Entrada livre",en:"Free admission"},description:{pt:"O mercado interior do STELLA disponibiliza 35 mesas por dia e reúne 72 expositores no total, com 196 mesas durante os cinco dias do Festival. O público encontra artesanato, presentes, gastronomia, moda, decoração e projetos criativos. A entrada é livre.",en:"STELLA’s indoor market provides 35 tables per day and brings together 72 exhibitors in total, with 196 tables across the five Festival days. Visitors will find crafts, gifts, food, fashion, decoration and independent creative projects. Admission is free."},image:A+"mercado_natal-original-sem-total.png",category:"market",status:"confirmed"};
 const marketDay8={...market,venue:{pt:"MERCADO INTERIOR",en:"INDOOR MARKET"}};
 const igorHandpan={
   venue:"STELLA Hall · Torre d’Águilha · São Domingos de Rana · Cascais",
@@ -87,9 +87,9 @@ exhibitors:[["Adelina Martins","Quadros feitos com linhas e alfinetes","Entre La
 window.STELLA_2026.marketStatus={
   exhibitors:72,
   reservedTableDays:186,
-  totalTableDays:186,
-  availableTableDays:0,
-  availability:{"5":0,"6":0,"8":0,"12":0,"13":0},
+  totalTableDays:196,
+  availableTableDays:null,
+  availability:{},
   whatsapp:"https://wa.me/351925075186"
 };
 const officialExhibitors=new Map([

@@ -258,7 +258,7 @@
     const status = window.STELLA_2026?.marketStatus || {};
     if (stats[0]) stats[0].textContent = String(status.exhibitors || 72);
     if (stats[1]) stats[1].textContent = String(status.reservedTableDays || 185);
-    if (stats[2]) stats[2].textContent = String(status.totalTableDays || 186);
+    if (stats[2]) stats[2].textContent = String(status.totalTableDays || 196);
     document.title = lang === 'pt' ? 'STELLA Festival 2026 | Cascais | VoxLaci' : 'STELLA Festival 2026 | Cascais | VoxLaci';
     renderAll();
   }
