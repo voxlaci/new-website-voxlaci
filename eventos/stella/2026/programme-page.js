@@ -232,7 +232,7 @@
         ? ` · ${safe(lang === 'pt' ? item[3] : item[3].replace('5 e 6 dezembro', '5 & 6 December'))}`
         : '';
       const tables = item[4]
-        ? ` · ${safe(lang === 'pt' ? item[4] : item[4].replace('1 mesa por dia', '1 table per day'))}`
+        ? ` · ${safe(lang === 'pt' ? item[4] : item[4].replace('1 mesa por dia', '1 table per day').replace('2 mesas por dia', '2 tables per day'))}`
         : '';
       return `<article class="exhibitor"><b>${safe(item[0])}</b><span>${safe(item[1])}${item[2] ? ` · ${safe(item[2])}` : ''}${participation}${tables}</span></article>`;
     }).join('') : `<article class="exhibitor"><b>${L[lang].none}</b><span>${L[lang].try}</span></article>`;
