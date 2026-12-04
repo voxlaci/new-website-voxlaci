@@ -9,32 +9,40 @@ const fallbackModuli = new Map([
   ['4b36461dbd1b3757b64b5f37fdb7b84a693e95a4555647f509bf089d13036cbc', '5mwXGTPlkKqrlhT0Dt7S1f0JufYGuYxBKuNOplcjujqkR5AGgBU6ulJktDYCeBMhiB4Bew2Wb2RSA9pnV-JsVVnrJ3xbLepO1kRIZSZ42HMkrwcJyGIqwyBrT2l-c-84XwybMVSeymJZQykO9aoGd5qzUAmtHAOHBqSoSDKipQKQWyVnEvOn83dO1e70xzYYwbW69dP7SFlfhH3WmTBbbpci_cPSkEqmiYeyDmad4L3WDKevB5iO5G4E4J1BrmLECFduvfDrku-MiJmntrN1q3w9DvuNN1GkKCZkrRS5Q-nqPjKUEpV3IFWbWQ0s5RhUXy7yH_6Z2JjZ59MjGHUKPw'],
 ]);
 
-async function getModulus(kid) {
+async function getModulus(kid, diagnostic, liveOnly) {
   try {
-    const response = await fetch(issuer + '/cdn-cgi/access/certs', { redirect: 'error' });
+    const response = await fetch(issuer + '/cdn-cgi/access/certs', {
+      redirect: 'manual',
+      headers: { Accept: 'application/json', 'User-Agent': 'VoxLaci-Access-JWKS/1.0' },
+    });
     if (response.ok) {
       const { keys } = await response.json();
-      if (Array.isArray(keys)) return keys.find(key => key.kid === kid && key.kty === 'RSA' && key.e === 'AQAB')?.n;
+      if (Array.isArray(keys)) {
+        diagnostic('jwks-live');
+        return keys.find(key => key.kid === kid && key.kty === 'RSA' && key.e === 'AQAB')?.n;
+      }
     }
+    diagnostic(`jwks-http-${response.status}`);
   } catch {
-    // Fail closed below unless this is a current, independently verified key.
+    diagnostic('jwks-fetch-error');
   }
-  return Date.now() < fallbackUntil ? fallbackModuli.get(kid) : undefined;
+  return !liveOnly && Date.now() < fallbackUntil ? fallbackModuli.get(kid) : undefined;
 }
 const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const decode = value => JSON.parse(new TextDecoder().decode(bytes(value)));
 
 export async function verifyVoicesAccess(request, diagnostic = () => {}) {
+  const liveOnly = new URL(request.url).searchParams.get('jwks') === 'live';
   const assertion = request.headers.get('Cf-Access-Jwt-Assertion');
   const cookie = request.headers.get('Cookie')?.match(/(?:^|;\s*)CF_Authorization=([^;]+)/)?.[1];
   if (!assertion && !cookie) diagnostic('missing');
   for (const token of new Set([assertion, cookie].filter(Boolean))) {
-    if (await verifyAccessToken(token, diagnostic)) return true;
+    if (await verifyAccessToken(token, diagnostic, liveOnly)) return true;
   }
   return false;
 }
 
-async function verifyAccessToken(token, diagnostic) {
+async function verifyAccessToken(token, diagnostic, liveOnly) {
   let stage = 'format';
   const reject = () => { diagnostic(stage); return false; };
   try {
@@ -50,7 +58,7 @@ async function verifyAccessToken(token, diagnostic) {
         (claims.nbf !== undefined && (!Number.isSafeInteger(claims.nbf) || claims.nbf > now)) ||
         !admins.has(String(claims.email || '').trim().toLowerCase())) return reject();
     stage = 'keys';
-    const n = await getModulus(kid);
+    const n = await getModulus(kid, diagnostic, liveOnly);
     if (!n) return reject();
     const algorithm = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
     const key = await crypto.subtle.importKey('jwk', { kty: 'RSA', n, e: 'AQAB' }, algorithm, false, ['verify']);
