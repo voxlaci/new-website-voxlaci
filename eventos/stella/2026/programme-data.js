@@ -93,6 +93,7 @@ window.STELLA_2026.marketStatus={
   whatsapp:"https://wa.me/351925075186"
 };
 const officialExhibitors=new Map([
+  ["Inês Escudeiro",["Inês Escudeiro","Brincos em argila elástica","Criar","12 dezembro",null,["12"]]],
   ["Cristina Barros",["Cristina Barros","Lembranças originais de Natal","","","1 mesa extra · 8 dezembro"]],
   ["Carla Leal",["Carla Leal","Velas aromáticas e peças em resina","","","1 mesa extra · 13 dezembro"]],
   ["Ana Severo",["Ana Severo","Peças em gesso perfumado","","5, 6, 8, 12 e 13 dezembro","1 mesa grande + 1 mesa extra por dia",["5","6","8","12","13"]]],
