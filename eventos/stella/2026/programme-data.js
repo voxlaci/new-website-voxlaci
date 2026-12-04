@@ -93,6 +93,7 @@ window.STELLA_2026.marketStatus={
   whatsapp:"https://wa.me/351925075186"
 };
 const officialExhibitors=new Map([
+  ["Ana Severo",["Ana Severo","Peças em gesso perfumado","","5, 6, 8, 12 e 13 dezembro","1 mesa grande + 1 mesa extra por dia",["5","6","8","12","13"]]],
   ["Esperança e Vicente Castro",["Esperança e Vicente Castro","Crepes, tostas e hot-dogs",""]],
   ["Gonçalo Silva",["Gonçalo Silva","Projetos em 3D","","5 dezembro","1 mesa",["5"]]],
   ["Rita Agapito",["Rita Agapito","Perfumaria, cosmética e produtos de beleza","O Boticário","5 e 6 dezembro","2 mesas por dia",["5","6"]]],
