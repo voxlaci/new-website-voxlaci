@@ -5,9 +5,16 @@ const bytes = value => Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/
 const decode = value => JSON.parse(new TextDecoder().decode(bytes(value)));
 
 export async function verifyVoicesAccess(request) {
+  const assertion = request.headers.get('Cf-Access-Jwt-Assertion');
+  const cookie = request.headers.get('Cookie')?.match(/(?:^|;\s*)CF_Authorization=([^;]+)/)?.[1];
+  for (const token of new Set([assertion, cookie].filter(Boolean))) {
+    if (await verifyAccessToken(token)) return true;
+  }
+  return false;
+}
+
+async function verifyAccessToken(token) {
   try {
-    const token = request.headers.get('Cf-Access-Jwt-Assertion') ||
-      request.headers.get('Cookie')?.match(/(?:^|;\s*)CF_Authorization=([^;]+)/)?.[1];
     if (!token || token.length > 16384 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return false;
     const [header, payload, signature] = token.split('.');
     const { alg, kid } = decode(header);
