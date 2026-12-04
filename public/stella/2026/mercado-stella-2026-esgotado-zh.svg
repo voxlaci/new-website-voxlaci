@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 870" role="img" aria-labelledby="title">
+  <title id="title">圣诞市集 STELLA 2026: 73 位参展商, 已预订 196 个展位日, 五天参展摊位均已满</title>
+  <defs><radialGradient id="bg"><stop stop-color="#213653"/><stop offset="1" stop-color="#071128"/></radialGradient></defs>
+  <rect width="720" height="870" fill="url(#bg)"/>
+  <rect x="22" y="22" width="676" height="826" rx="8" fill="none" stroke="#d8ad58" stroke-width="2"/>
+  <g text-anchor="middle" fill="#f6f3ed" font-family="Georgia, serif">
+    <path d="M360 55l8 24 24 8-24 8-8 24-8-24-24-8 24-8z" fill="#d8ad58"/>
+    <text x="360" y="162" font-size="35" letter-spacing="5" fill="#eac573">STELLA 2026</text>
+    <text x="360" y="245" font-size="52">圣诞市集</text>
+    <path d="M115 282h490" stroke="#d8ad58"/>
+    <text x="360" y="351" font-size="44">73 位参展商</text>
+    <text x="360" y="407" font-size="35">已预订 196 个展位日</text>
+    <rect x="87" y="449" width="546" height="67" rx="5" fill="#eac573"/>
+    <text x="360" y="492" font-size="22" fill="#071128" font-weight="bold">五天参展摊位均已满</text>
+    <text x="360" y="567" font-size="26">10 个新增展位</text>
+    <text x="360" y="602" font-size="25">不到两小时即订满</text>
+    <path d="M115 636h490" stroke="#d8ad58"/>
+    <text x="360" y="690" font-size="30">12月5、6、8、12及13日</text>
+    <text x="360" y="731" font-size="26">10:00–18:00 · Torre d’Águilha, Cascais</text>
+    <text x="360" y="792" font-size="29" fill="#eac573">观众免费入场</text>
+  </g>
+</svg>

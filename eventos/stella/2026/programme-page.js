@@ -134,8 +134,9 @@
     const text = `${title} · STELLA Festival 2026`;
     return `<details class="event-share"><summary aria-label="${safe(L[lang].share)}">↗ ${safe(L[lang].share)}</summary><div class="event-share-options"><a href="https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" data-instagram-share data-share-title="${safe(text)}" data-share-url="${safe(url)}">Instagram</button></div></details>`;
   };
+  const marketPoster = src => lang === 'pt' ? src : src.replace(/\.svg$/, `-${lang}.svg`);
   const eventMedia = event => {
-    const sources = event.images || (event.image ? [event.image] : []);
+    const sources = event.images || (event.image ? [event.category === 'market' ? marketPoster(event.image) : event.image] : []);
     if (!sources.length) return '';
     const label = tr(event.artist || event.title);
     return `<div class="agenda-media${sources.length > 1 ? ' agenda-media--double' : ''}">${sources.map((src, index) => img(src, sources.length > 1 ? `${label} · ${index + 1}` : label)).join('')}</div>`;
@@ -250,6 +251,12 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
+    const poster = document.querySelector('.market-hero img');
+    const market = D.programme[D.days[0].id].find(event => event.category === 'market');
+    if (poster && market) {
+      poster.src = marketPoster(market.image);
+      poster.alt = tr(market.artist);
+    }
     document.querySelectorAll('[data-pt]').forEach(element => element.textContent = translatedStatic(element));
     document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
     const search = document.querySelector('#market-search');
