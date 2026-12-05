@@ -183,6 +183,7 @@ const DETAILS={
 window.STELLA_2026.programme["2026-12-08"].push({...igorHandpan,time:"12:00",title:{pt:"Mini-concerto",en:"Mini Concert"},artist:"Igor Nakaznyi · Handpan",category:"mini",status:"confirmed"});
 const islamicCommunity={
   title:"Comunidade Islâmica de Lisboa",
+  price:{pt:"Entrada livre",en:"Free admission",es:"Entrada libre",fr:"Entrée libre",it:"Ingresso libero",zh:"免费入场"},
   image:B+"community-voices/comunidade-islamica-lisboa.jpg",
   venue:"STELLA Hall · Torre d’Águilha · Cascais",
   description:{
