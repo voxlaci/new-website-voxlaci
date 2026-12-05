@@ -181,6 +181,19 @@ const DETAILS={
 "Dinis Cabrita":{pt:"Dinis Cabrita apresenta um mini-concerto de flauta no STELLA Hall, com 20 minutos de música e 5 minutos de conversa com o artista.",en:"Dinis Cabrita presents a flute mini concert at STELLA Hall, with 20 minutes of music and a 5-minute conversation with the artist."}
 };
 window.STELLA_2026.programme["2026-12-08"].push({...igorHandpan,time:"12:00",title:{pt:"Mini-concerto",en:"Mini Concert"},artist:"Igor Nakaznyi · Handpan",category:"mini",status:"confirmed"});
+const islamicCommunity={
+  title:"Comunidade Islâmica de Lisboa",
+  image:B+"community-voices/comunidade-islamica-lisboa.jpg",
+  venue:"STELLA Hall · Torre d’Águilha · Cascais",
+  description:{
+    pt:"O STELLA Festival 2026 recebe a Comunidade Islâmica de Lisboa para um encontro de partilha e conhecimento entre tradições. A catequese da comunidade transmite às crianças e aos jovens os valores do Islão, as boas maneiras, a importância da oração e a leitura do Sagrado Alcorão, com uma mensagem de paz, respeito e convivência. Os alunos vão apresentar o Azhan (أَذَان), o chamamento que anuncia o momento de Salāh, e recitar versículos do capítulo 19 do Sagrado Alcorão, Surah Maryam (Maria) (مَرْيَم). Após cada versículo será apresentada a tradução em português. A participação celebra o respeito pelas famílias e pelas diferentes religiões, procurando aquilo que nos une.",
+    en:"STELLA Festival 2026 welcomes the Islamic Community of Lisbon for an encounter between traditions. The community’s religious education programme teaches children and young people about Islamic values, good manners, prayer and reading the Holy Qur’an, with a message of peace, respect and coexistence. Students will present the Azhan (أَذَان), the call announcing the time for Salāh, and recite verses from chapter 19 of the Holy Qur’an, Surah Maryam (Mary) (مَرْيَم). Each verse will be followed by its Portuguese translation. The presentation celebrates respect for families and different faiths, focusing on what brings us together."
+  }
+};
+window.STELLA_2026.programme["2026-12-08"].push({...islamicCommunity,time:"12:30",artist:"Comunidade Islâmica de Lisboa",category:"community",status:"confirmed"});
+const communityEvents=window.STELLA_2026.community;
+const firstDec8=communityEvents.findIndex(item=>item.date?.pt?.startsWith("8 dezembro"));
+communityEvents.splice(firstDec8<0?communityEvents.length:firstDec8,0,{...islamicCommunity,date:{pt:"8 dezembro · 12:30",en:"8 December · 12:30"},subtitle:"Community Voices · STELLA Hall"});
 function primary(value){return typeof value==="string"?value:(value?.pt||value?.en||"");}
 const addDetails=item=>{
   if(item.description)return item;
