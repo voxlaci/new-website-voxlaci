@@ -1,6 +1,8 @@
 import {COUNTRIES,LIMIT,json,sanitize,validEmail,reference,applicationTable,shell,sendEmail,FROM,VOXLACI_EMAIL,ADMIN_PATH,esc} from '../../_shared/voices27.js';
 const rate=new Map();
+const applicationsOpen=false;
 export async function onRequestPost({request,env}){
+ if(!applicationsOpen)return json({ok:false,error:'applications_closed'},410);
  if(!env.DB)return json({ok:false,error:'not_configured'},500);
  const ip=request.headers.get('CF-Connecting-IP')||'unknown',now=Date.now(),hit=rate.get(ip);
  if(hit&&now-hit.at<3600000&&hit.n>=5)return json({ok:false,error:'rate_limit'},429);
