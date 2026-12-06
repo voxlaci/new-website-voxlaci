@@ -635,6 +635,27 @@ input[type=checkbox].input-erro{outline:2px solid #e53;outline-offset:2px;box-sh
     </div>
   </dialog>
 
+  <script>
+    (() => {
+      const card = document.querySelector('.casting-welcome .casting-welcome-stella');
+      if (!card) return;
+      const end = Date.parse('2026-12-13T18:30:00+00:00'); // Europe/Lisbon in December
+      let timer;
+      function updateStellaCard() {
+        clearTimeout(timer);
+        const remaining = end - Date.now();
+        if (remaining <= 0) {
+          card.remove();
+          document.removeEventListener('visibilitychange', updateStellaCard);
+        } else {
+          timer = setTimeout(updateStellaCard, Math.min(remaining, 2147483647));
+        }
+      }
+      document.addEventListener('visibilitychange', updateStellaCard);
+      updateStellaCard();
+    })();
+  </script>
+
   <button class="concierge-launcher" type="button" aria-label="Abrir conversa" aria-expanded="false"><span>●●●</span><b>Posso ajudar?</b></button>
   <aside class="concierge" aria-hidden="true">
     <header><span>●●●</span><div><b>VoxLaci Concierge</b><small>Online · voz e escrita</small></div><button class="concierge-close" aria-label="Fechar">×</button></header>
