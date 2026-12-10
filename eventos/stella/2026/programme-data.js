@@ -193,6 +193,19 @@ window.STELLA_2026.programme["2026-12-08"].push({...islamicCommunity,time:"12:30
 const communityEvents=window.STELLA_2026.community;
 const firstDec8=communityEvents.findIndex(item=>item.date?.pt?.startsWith("8 dezembro"));
 communityEvents.splice(firstDec8<0?communityEvents.length:firstDec8,0,{...islamicCommunity,date:{pt:"8 dezembro · 12:30",en:"8 December · 12:30"},subtitle:"Community Voices · STELLA Hall"});
+const gospelWorkshop={
+  title:{pt:"Vem cantar com o Coimbra Gospel Choir!",en:"Come and sing with Coimbra Gospel Choir!"},
+  venue:{pt:"Sala de ensaios do VoxLaci",en:"VoxLaci rehearsal room"},
+  price:{pt:"20 € por participante",en:"€20 per participant"},
+  description:{
+    pt:"Workshop de Gospel de 50 minutos com o maestro Nuno Mendes, diretor musical do Coimbra Gospel Choir. Aprende repertório Gospel e junta-te ao coro na parte final do concerto das 16h00, na Igreja do Seminário, com entrada livre. Bilhetes para o workshop disponíveis online ou no próprio dia.",
+    en:"A 50-minute gospel workshop led by Nuno Mendes, musical director of Coimbra Gospel Choir. Learn gospel repertoire and join the choir for the finale of the 16:00 concert at the Seminary Church, where admission is free. Workshop tickets are available online or on the day."
+  },
+  image:B+"workshops/coimbra-gospel-choir-13-dezembro.jpg",ticketUrl:T
+};
+const gospelLeader={pt:"Workshop Gospel · Maestro Nuno Mendes",en:"Gospel workshop · Conductor Nuno Mendes"};
+window.STELLA_2026.programme["2026-12-13"].push({...gospelWorkshop,time:"14:30",artist:gospelLeader,category:"workshop",status:"confirmed"});
+window.STELLA_2026.workshops.push({...gospelWorkshop,date:{pt:"13 dezembro · 14:30",en:"13 December · 14:30"},subtitle:gospelLeader});
 function primary(value){return typeof value==="string"?value:(value?.pt||value?.en||"");}
 const addDetails=item=>{
   if(item.description)return item;
