@@ -1,15 +1,9 @@
 /* STELLA 2026 — fonte única de conteúdos públicos. Edite este ficheiro para atualizar a página. */
 (function(){
 const A="/public/stella/2026/",B="/public/images/stella/2026/",T="https://shorturl.at/uGOtI";
-const market={time:"10:00–18:00",title:{pt:"Mercado de Natal STELLA",en:"STELLA Christmas Market"},artist:{pt:"35 mesas por dia · 73 expositores no total · 196 mesas durante os 5 dias · entrada livre",en:"35 tables per day · 73 exhibitors in total · 196 tables across the 5 days · free admission",es:"35 mesas por día · 73 expositores en total · 196 mesas durante los 5 días · entrada libre",fr:"35 tables par jour · 73 exposants au total · 196 tables sur les 5 jours · entrée libre",it:"35 tavoli al giorno · 73 espositori in totale · 196 tavoli nei 5 giorni · ingresso libero",zh:"每天35张展桌 · 共73位参展商 · 5天共196张展桌 · 免费入场"},venue:{pt:"Mercado interior",en:"Indoor market"},price:{pt:"Entrada livre",en:"Free admission"},description:{pt:"O mercado interior do STELLA disponibiliza 35 mesas por dia e reúne 73 expositores no total, com 196 mesas durante os cinco dias do Festival. O público encontra artesanato, presentes, gastronomia, moda, decoração e projetos criativos. A entrada é livre.",en:"STELLA’s indoor market provides 35 tables per day and brings together 73 exhibitors in total, with 196 tables across the five Festival days. Visitors will find crafts, gifts, food, fashion, decoration and independent creative projects. Admission is free."},image:A+"mercado-stella-2026-esgotado.svg",category:"market",status:"confirmed"};
-const marketSoldOut={
-  pt:"Esgotado para expositores", en:"Sold out for exhibitors",
-  es:"Sin plazas para expositores", fr:"Complet pour les exposants",
-  it:"Posti esauriti per gli espositori", zh:"参展摊位已满"
-};
-for (const language of Object.keys(marketSoldOut)) {
-  market.artist[language] += " · " + marketSoldOut[language];
-}
+const market={time:"10:00–18:00",title:{pt:"Mercado de Natal STELLA",en:"STELLA Christmas Market"},artist:{pt:"73 expositores no total · 200 mesas durante os 5 dias · entrada livre",en:"73 exhibitors in total · 200 tables across the 5 days · free admission",es:"73 expositores en total · 200 mesas durante los 5 días · entrada libre",fr:"73 exposants au total · 200 tables sur les 5 jours · entrée libre",it:"73 espositori in totale · 200 tavoli nei 5 giorni · ingresso libero",zh:"共73位参展商 · 5天共200张展桌 · 免费入场"},venue:{pt:"Mercado interior",en:"Indoor market"},price:{pt:"Entrada livre",en:"Free admission"},description:{pt:"O mercado interior do STELLA reúne 73 expositores no total, com 200 mesas durante os cinco dias do Festival. O público encontra artesanato, presentes, gastronomia, moda, decoração e projetos criativos. A entrada é livre.",en:"STELLA’s indoor market brings together 73 exhibitors in total, with 200 tables across the five Festival days. Visitors will find crafts, gifts, food, fashion, decoration and independent creative projects. Admission is free."},image:A+"mercado-stella-2026-vagas.svg",category:"market",status:"confirmed"};
+const marketAvailability={"pt":"12 dezembro: 2 mesas normais e 1 grande · 13 dezembro: 1 mesa normal","en":"12 December: 2 standard tables and 1 large table · 13 December: 1 standard table","es":"12 diciembre: 2 mesas normales y 1 grande · 13 diciembre: 1 mesa normal","fr":"12 décembre : 2 tables standard et 1 grande · 13 décembre : 1 table standard","it":"12 dicembre: 2 tavoli standard e 1 grande · 13 dicembre: 1 tavolo standard","zh":"12月12日：2张标准桌和1张大桌 · 12月13日：1张标准桌"};
+for (const language of Object.keys(marketAvailability)) market.artist[language] += " · " + marketAvailability[language];
 const marketDay8={...market,venue:{pt:"MERCADO INTERIOR",en:"INDOOR MARKET"}};
 const igorHandpan={
   venue:"STELLA Hall · Torre d’Águilha · São Domingos de Rana · Cascais",
@@ -93,12 +87,13 @@ exhibitors:[["Adelina Martins","Quadros feitos com linhas e alfinetes","Entre La
 window.STELLA_2026.marketStatus={
   exhibitors:73,
   reservedTableDays:196,
-  totalTableDays:196,
-  availableTableDays:0,
-  availability:{"5":0,"6":0,"8":0,"12":0,"13":0},
+  totalTableDays:200,
+  availableTableDays:4,
+  availability:{"5":0,"6":0,"8":0,"12":3,"13":1},
   whatsapp:"https://wa.me/351925075186"
 };
 const officialExhibitors=new Map([
+  ["Diana Padeiro",["Diana Padeiro","Têxteis bordados","","13 dezembro","2 mesas",["13"]]],
   ["Inês Escudeiro",["Inês Escudeiro","Brincos em argila elástica","Criar","12 dezembro","1 mesa extra",["12"]]],
   ["Cristina Barros",["Cristina Barros","Lembranças originais de Natal","","","1 mesa extra · 8 dezembro"]],
   ["Carla Leal",["Carla Leal","Velas aromáticas e peças em resina","","","1 mesa extra · 13 dezembro"]],
