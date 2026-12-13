@@ -134,7 +134,7 @@
     const text = `${title} · STELLA Festival 2026`;
     return `<details class="event-share"><summary aria-label="${safe(L[lang].share)}">↗ ${safe(L[lang].share)}</summary><div class="event-share-options"><a href="https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" data-instagram-share data-share-title="${safe(text)}" data-share-url="${safe(url)}">Instagram</button></div></details>`;
   };
-  const marketPoster = src => lang === 'pt' ? src : src.replace(/\.svg$/, `-${lang}.svg`);
+  const marketPoster = src => (lang === 'pt' ? src : src.replace(/\.svg$/, `-${lang}.svg`)) + '?v=archive-2026';
   const eventMedia = event => {
     const sources = event.images || (event.image ? [event.category === 'market' ? marketPoster(event.image) : event.image] : []);
     if (!sources.length) return '';
@@ -290,7 +290,7 @@
   const instagramGrid = document.querySelector('#stella-insta-grid');
   if (instagramGrid) {
     const fallback = instagramGrid.innerHTML;
-    fetch('/instagram-feed?v=2').then(response => response.ok ? response.json() : Promise.reject(new Error('feed unavailable'))).then(posts => {
+    fetch('/instagram-feed?v=3').then(response => response.ok ? response.json() : Promise.reject(new Error('feed unavailable'))).then(posts => {
       if (!Array.isArray(posts) || !posts.length) throw new Error('empty feed');
       instagramGrid.innerHTML = posts.slice(0, 6).map(post => post.embed
         ? `<iframe class="instagram-embed" title="Publicação recente do Instagram VoxLaci" src="${safe(post.embed)}" loading="lazy" allowtransparency="true"></iframe>`

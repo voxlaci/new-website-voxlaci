@@ -41,8 +41,6 @@ const rows=[
 ["expositores","exhibitors","expositores","exposants","espositori","参展商"],
 ["mesas reservadas","reserved tables","mesas reservadas","tables réservées","tavoli prenotati","已预订展桌"],
 ["capacidade total","total capacity","capacidad total","capacité totale","capienza totale","总容量"],
-["2 mesas disponíveis para expositores","2 tables available for exhibitors","4 mesas disponibles para expositores","2 tables disponibles pour les exposants","2 tavoli disponibili per gli espositori","还有2张展桌可供预订"],
-["12 dezembro: 2 mesas disponíveis · 13 dezembro: esgotado","12 December: 2 tables available · 13 December: sold out","12 diciembre: 2 mesas disponibles · 13 diciembre: agotado","12 décembre : 2 tables disponibles · 13 décembre : complet","12 dicembre: 2 tavoli disponibili · 13 dicembre: esaurito","12月12日：剩余2张展桌 · 12月13日：已满"],
 ["6, 8, 12 E 13 DE DEZEMBRO — ESGOTADOS","6, 8, 12 AND 13 DECEMBER — SOLD OUT","6, 8, 12 Y 13 DE DICIEMBRE — AGOTADOS","6, 8, 12 ET 13 DÉCEMBRE — COMPLETS","6, 8, 12 E 13 DICEMBRE — ESAURITI","12月6、8、12和13日 — 已满"],
 ["WhatsApp: +351 925 075 186","WhatsApp: +351 925 075 186","WhatsApp: +351 925 075 186","WhatsApp : +351 925 075 186","WhatsApp: +351 925 075 186","WhatsApp：+351 925 075 186"],
 ["mesas-dia","table-days","mesas-día","tables-jours","tavoli-giorno","展位日"],

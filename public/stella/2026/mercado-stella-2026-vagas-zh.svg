@@ -9,11 +9,7 @@
     <text x="360" y="245" font-size="52">圣诞市集</text>
     <path d="M115 282h490" stroke="#d8ad58"/>
     <text x="360" y="351" font-size="44">75 位参展商</text>
-    <text x="360" y="407" font-size="35">已预订198个展位日，总计200个</text>
-    <rect x="87" y="449" width="546" height="67" rx="5" fill="#eac573"/>
-    <text x="360" y="492" font-size="22" fill="#071128" font-weight="bold">还有2张展桌可供预订</text>
-    <text x="360" y="567" font-size="26">12月12日：剩余2张展桌</text>
-    <text x="360" y="602" font-size="25">12月13日：已满</text>
+    <text x="360" y="407" font-size="35">5天共200张展桌</text>
     <path d="M115 636h490" stroke="#d8ad58"/>
     <text x="360" y="690" font-size="30">12月5、6、8、12及13日</text>
     <text x="360" y="731" font-size="26">10:00–18:00 · Torre d’Águilha, Cascais</text>

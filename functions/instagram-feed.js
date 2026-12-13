@@ -2,7 +2,6 @@ const POSTS_LIMIT = 6; // alterar aqui para mudar o número de posts
 const CACHE_TTL = 3600; // segundos — 1 hora
 const FALLBACK_POSTS = [
   ['DetiYA9iMw4', '/public/images/stella/2026/social/instagram-frei-hermano.jpg'],
-  ['DezgtGzCPv8', '/public/images/stella/2026/social/instagram-simplus.jpg'],
   ['DgAUaYeDbXc', '/public/images/stella/2026/social/instagram-mini-concerts.jpg'],
   ['Df-P_BQjaRF', '/public/images/stella/2026/social/instagram-stella-forum.jpg'],
   ['Df9l-wZCGS6', '/public/images/stella/2026/social/instagram-countdown.jpg']
@@ -24,7 +23,7 @@ export async function onRequest({ env }) {
     if (!res.ok) return json(FALLBACK_POSTS, 60);
 
     const { data = [] } = await res.json();
-    const posts = data.slice(0, POSTS_LIMIT).map(p => ({
+    const posts = data.filter(p => !/\/p\/DezgtGzCPv8(?:\/|$)/.test(p.permalink || '')).slice(0, POSTS_LIMIT).map(p => ({
       id: p.id,
       image: p.media_type === 'VIDEO' ? p.thumbnail_url : p.media_url,
       url: p.permalink
