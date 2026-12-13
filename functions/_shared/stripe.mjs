@@ -1,3 +1,5 @@
+import { CASTING_AMOUNT_CENTS } from "./casting-price.mjs";
+
 const encoder = new TextEncoder();
 
 export function stripeFormBody(entries) {
@@ -92,7 +94,7 @@ export function castingCheckoutEntries({ applicationId, privateToken, name, emai
     ["locale", language === "en" ? "en" : "pt"],
     ["line_items[0][quantity]", "1"],
     ["line_items[0][price_data][currency]", "eur"],
-    ["line_items[0][price_data][unit_amount]", "2000"],
+    ["line_items[0][price_data][unit_amount]", String(CASTING_AMOUNT_CENTS)],
     ["line_items[0][price_data][product_data][name]", "Casting VoxLaci"],
     ["line_items[0][price_data][product_data][description]", "Inscrição no Casting VoxLaci · pagamento único"],
     ["success_url", `${origin}/casting-pagamento.html?id=${encodeURIComponent(applicationId)}&token=${encodeURIComponent(privateToken)}&session_id={CHECKOUT_SESSION_ID}`],

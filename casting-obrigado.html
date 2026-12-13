@@ -22,7 +22,7 @@
     <img src="assets/voxlaci-logo-white.png" alt="VoxLaci">
     <p class="overline">Casting recebido</p>
     <h1>Obrigado.<br>A sua voz chegou.</h1>
-    <p id="casting-confirmation-copy">Recebemos a sua candidatura e o comprovativo do pagamento de 20 €. O pagamento fica agora em validação pela equipa VoxLaci. Receberá uma cópia da candidatura por email.</p>
+    <p id="casting-confirmation-copy">Recebemos a sua candidatura e o comprovativo do pagamento de 30 €. O pagamento fica agora em validação pela equipa VoxLaci. Receberá uma cópia da candidatura por email.</p>
     <section class="casting-share" aria-labelledby="casting-share-title">
       <h2 id="casting-share-title">Inscrição recebida.</h2>
       <p>Conhece alguém que também deveria fazer este casting? Partilhe agora.</p>
@@ -41,7 +41,7 @@
       if (sessionStorage.getItem("voxlaci_casting_submitted") === "1") {
         sessionStorage.removeItem("voxlaci_casting_submitted");
         if (typeof window.gtag === "function") {
-          window.gtag("event", "casting_confirmed", { form_name: "inscricao-voxlaci", value: 20, currency: "EUR" });
+          window.gtag("event", "casting_confirmed", { form_name: "inscricao-voxlaci", value: 30, currency: "EUR" });
         }
       }
     } catch (_) {}

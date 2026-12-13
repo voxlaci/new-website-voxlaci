@@ -31,9 +31,10 @@
       const token = params.get("token");
       const cancelled = params.get("cancelled") === "1";
       let attempts = 0;
-      const render = (paid, name) => {
+      const render = (paid, name, amount) => {
         if (paid) {
-          target.innerHTML = `<span class="status-pill">PAGO / Casting pago</span><h1>Obrigado${name ? `, ${escapeHtml(name)}` : ""}.</h1><p>O pagamento único de 20 € foi confirmado e ficou associado ao respetivo casting.</p>`;
+          const paidAmount = Number.isSafeInteger(amount) ? " de " + new Intl.NumberFormat("pt-PT", {style:"currency", currency:"EUR"}).format(amount / 100) : "";
+          target.innerHTML = `<span class="status-pill">PAGO / Casting pago</span><h1>Obrigado${name ? `, ${escapeHtml(name)}` : ""}.</h1><p>O pagamento único${paidAmount} foi confirmado e ficou associado ao respetivo casting.</p>`;
         } else {
           target.innerHTML = `<span class="status-pill pending">Pagamento pendente</span><h1>${cancelled ? "Pagamento não concluído." : "Ainda estamos a confirmar."}</h1><p>A inscrição foi guardada, mas permanece com pagamento pendente. Uma página de retorno ou um parâmetro no endereço nunca altera este estado.</p>`;
         }
@@ -44,7 +45,7 @@
           const response = await fetch(`/api/casting/status?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`, { cache: "no-store" });
           if (!response.ok) throw new Error("status unavailable");
           const result = await response.json();
-          if (result.status === "paid") return render(true, result.name);
+          if (result.status === "paid") return render(true, result.name, result.amount);
           if (cancelled || attempts++ >= 8) return render(false, result.name);
           setTimeout(check, 1500);
         } catch { render(false, ""); }

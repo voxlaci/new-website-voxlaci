@@ -1,3 +1,5 @@
+import { CASTING_AMOUNT_CENTS } from "./_shared/casting-price.mjs";
+
 const RATE_LIMIT = 3;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const rateLimiter = new Map();
@@ -56,7 +58,7 @@ export async function onRequestPost({ request, env }) {
     (id, private_token, submission_key, full_name, age, country, telephone, email, address, ensemble, experience,
      music_reading, source, recommendation, motivation, language, status, payment_label, amount_cents, currency,
      notification_status)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'payment_review', 'Comprovativo em validação', 2000, 'eur', 'pending')`
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'payment_review', 'Comprovativo em validação', ${CASTING_AMOUNT_CENTS}, 'eur', 'pending')`
   ).bind(application.id, application.privateToken, application.submissionKey, application.name, application.age, application.country,
     application.telephone, application.email, application.address, application.ensemble, application.experience,
     application.musicReading, application.source, application.recommendation, application.motivation,
@@ -110,7 +112,7 @@ function castingRows(application) {
     ["Leitura musical", application.musicReading], ["Origem", application.source],
     ["Recomendação", application.recommendation], ["Motivação", application.motivation],
     ["Forma de pagamento", application.paymentMethod], ["Nome no pagamento", application.paymentName],
-    ["Pagamento", "Comprovativo recebido · 20,00 EUR · em validação"]]
+    ["Pagamento", `Comprovativo recebido · ${(CASTING_AMOUNT_CENTS / 100).toFixed(2).replace(".", ",")} EUR · em validação`]]
     .map(([label, value]) => `<tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:700">${esc(label)}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(value || "—")}</td></tr>`).join("");
   return `<table style="width:100%;border-collapse:collapse">${rows}</table>`;
 }

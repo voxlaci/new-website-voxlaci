@@ -23,7 +23,10 @@ export async function onRequestPost({ request, env }) {
   if (session?.metadata?.tipo !== "casting") return json({ received: true });
 
   const applicationId = session.metadata.inscricao_id || session.client_reference_id;
-  if (!applicationId || session.amount_total !== 2000 || String(session.currency).toLowerCase() !== "eur") {
+  const application = applicationId && await env.DB.prepare(
+    "SELECT amount_cents, currency FROM casting_applications WHERE id = ? AND stripe_checkout_session_id = ?"
+  ).bind(applicationId, session.id).first();
+  if (!application || session.amount_total !== application.amount_cents || String(session.currency).toLowerCase() !== application.currency) {
     return json({ error: "invalid_casting_payment" }, 400);
   }
 

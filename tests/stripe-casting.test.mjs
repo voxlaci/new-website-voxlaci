@@ -13,14 +13,14 @@ async function signature(payload, secret, timestamp) {
   return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-test("Checkout is one-time EUR 20 with card and native MB WAY", () => {
+test("Checkout is one-time EUR 30 with card and native MB WAY", () => {
   const entries = new Map(castingCheckoutEntries({
     applicationId: "CAST-TEST", privateToken: "private", name: "Test User",
     email: "test@example.com", ensemble: "VoxATMA", language: "pt", origin: "https://voxlaci.com",
   }));
   assert.equal(entries.get("mode"), "payment");
   assert.equal(entries.get("line_items[0][price_data][currency]"), "eur");
-  assert.equal(entries.get("line_items[0][price_data][unit_amount]"), "2000");
+  assert.equal(entries.get("line_items[0][price_data][unit_amount]"), "3000");
   assert.equal(entries.get("payment_method_types[0]"), "card");
   assert.equal(entries.get("payment_method_types[1]"), "mb_way");
   assert.equal(entries.get("wallet_options[link][display]"), "never");
@@ -48,7 +48,7 @@ test("expired and malformed webhook signatures are rejected", async () => {
   assert.equal(await verifyStripeWebhook(payload, "invalid", secret, 1000), false);
 });
 
-function fakeDb() {
+function fakeDb(amount = 3000) {
   const state = { paid: false, batches: 0 };
   return {
     state,
@@ -56,7 +56,7 @@ function fakeDb() {
       return {
         sql, args: [],
         bind(...args) { this.args = args; return this; },
-        async first() { return null; },
+        async first() { return sql.includes("SELECT amount_cents") ? { amount_cents: amount, currency: "eur" } : null; },
       };
     },
     async batch(statements) {
@@ -80,7 +80,7 @@ test("paid card or MB WAY Checkout event marks the casting paid", async () => {
   const secret = "whsec_test_secret";
   const DB = fakeDb();
   const event = { id: "evt_paid", type: "checkout.session.completed", data: { object: {
-    id: "cs_test_paid", payment_status: "paid", amount_total: 2000, currency: "eur",
+    id: "cs_test_paid", payment_status: "paid", amount_total: 3000, currency: "eur",
     payment_intent: "pi_test", client_reference_id: "CAST-TEST",
     metadata: { tipo: "casting", inscricao_id: "CAST-TEST" },
   } } };
@@ -93,7 +93,7 @@ test("invalid signature and unpaid return cannot mark a casting paid", async () 
   const secret = "whsec_test_secret";
   const DB = fakeDb();
   const event = { id: "evt_unpaid", type: "checkout.session.completed", data: { object: {
-    id: "cs_test_unpaid", payment_status: "unpaid", amount_total: 2000, currency: "eur",
+    id: "cs_test_unpaid", payment_status: "unpaid", amount_total: 3000, currency: "eur",
     client_reference_id: "CAST-TEST", metadata: { tipo: "casting", inscricao_id: "CAST-TEST" },
   } } };
   const invalid = new Request("https://voxlaci.com/api/stripe/casting-webhook", { method: "POST", body: JSON.stringify(event), headers: { "Stripe-Signature": "invalid" } });

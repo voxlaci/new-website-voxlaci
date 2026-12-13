@@ -1,0 +1,1 @@
+export const CASTING_AMOUNT_CENTS = 3000;
