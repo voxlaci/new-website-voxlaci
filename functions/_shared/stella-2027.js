@@ -2,7 +2,8 @@ export const DAYS = ['2027-11-27','2027-11-28','2027-12-01','2027-12-08'];
 export const SETTINGS = {
   periods: [['2027-11-26','2027-11-29'],['2027-11-29','2027-12-03'],['2027-12-06','2027-12-10']],
   roomTypes: null, maxParticipants: null, availabilityByPeriod: null,
-  participationCents: null, twoNightCents: null, extraNightCents: null,
+  participationCents: {choirDay: 4200, individualDay: 5700, miniConcert: 500}, twoNightCents: {choirShared: 24900, choirSingle: 30900, individualShared: 31900, individualSingle: 36900},
+  extraNightCents: {shared: {withoutDinner: 9000, withDinner: 9500}, single: {withoutDinner: 12000, withDinner: 12500}},
   breakfastCents: null, lunchCents: null, dinnerCents: null, specialMealsCents: null,
   transfersCents: null, toursCents: null, optionalServicesCents: null, paymentStages: null
 };
