@@ -134,7 +134,7 @@
     const text = `${title} · STELLA Festival 2026`;
     return `<details class="event-share"><summary aria-label="${safe(L[lang].share)}">↗ ${safe(L[lang].share)}</summary><div class="event-share-options"><a href="https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" data-instagram-share data-share-title="${safe(text)}" data-share-url="${safe(url)}">Instagram</button></div></details>`;
   };
-  const marketPoster = src => (lang === 'pt' ? src : src.replace(/\.svg$/, `-${lang}.svg`)) + '?v=archive-2026';
+  const marketPoster = src => (lang === 'pt' ? src : src.replace(/\.svg$/, `-${lang}.svg`)) + '?v=archive-2026-2';
   const eventMedia = event => {
     const sources = event.images || (event.image ? [event.category === 'market' ? marketPoster(event.image) : event.image] : []);
     if (!sources.length) return '';
@@ -233,7 +233,7 @@
         ? ` · ${safe(lang === 'pt' ? item[3] : item[3].replace('5 e 6 dezembro', '5 & 6 December'))}`
         : '';
       const tables = item[4]
-        ? ` · ${safe(lang === 'pt' ? item[4] : item[4].replace('1 mesa por dia', '1 table per day').replace('2 mesas por dia', '2 tables per day').replace('1 mesa grande + 1 mesa extra por dia', '1 large table + 1 extra table per day'))}`
+        ? ` · ${safe(lang === 'pt' ? item[4] : item[4].replace('1 mesa por dia', '1 table per day').replace('2 mesas por dia', '2 tables per day'))}`
         : '';
       return `<article class="exhibitor"><b>${safe(item[0])}</b><span>${safe(item[1])}${item[2] ? ` · ${safe(item[2])}` : ''}${participation}${tables}</span></article>`;
     }).join('') : `<article class="exhibitor"><b>${L[lang].none}</b><span>${L[lang].try}</span></article>`;

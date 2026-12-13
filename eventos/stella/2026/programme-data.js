@@ -99,7 +99,7 @@ const officialExhibitors=new Map([
   ["Carla Leal",["Carla Leal","Velas e bijuteria","Fada Lunar","","1 mesa extra · 13 dezembro"]],
   ["Raquel Carvalho",["Raquel Carvalho","Bolos em latas","Concha Burnay","12 dezembro","1 mesa",["12"]]],
   ["Leticia Neves",["Leticia Neves","Artigos em 3D","","13 dezembro","1 mesa",["13"]]],
-  ["Ana Severo",["Ana Severo","Peças em gesso perfumado","","5, 6, 8, 12 e 13 dezembro","1 mesa grande + 1 mesa extra por dia",["5","6","8","12","13"]]],
+  ["Ana Severo",["Ana Severo","Peças em gesso perfumado","","5, 6, 8, 12 e 13 dezembro","2 mesas por dia",["5","6","8","12","13"]]],
   ["Esperança e Vicente Castro",["Esperança e Vicente Castro","Crepes, tostas e hot-dogs",""]],
   ["Gonçalo Silva",["Gonçalo Silva","Projetos em 3D","","5 dezembro","1 mesa",["5"]]],
   ["Rita Agapito",["Rita Agapito","Perfumaria, cosmética e produtos de beleza","O Boticário","5 e 6 dezembro","2 mesas por dia",["5","6"]]],
