@@ -1,4 +1,5 @@
 // Access-gated. Manage voX±Pop editions — capacity, status, pricing — without touching code.
+import { currentEditionPrices } from "../../../_shared/voxpop.js";
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
@@ -20,7 +21,7 @@ export async function onRequestGet({ env }) {
   (statsResult.results || []).forEach((r) => { statsByEdition[r.edition_id] = r; });
 
   const editions = (editionsResult.results || []).map((e) => ({
-    ...e,
+    ...currentEditionPrices(e),
     addons: e.addons_json ? JSON.parse(e.addons_json) : [],
     available: Math.max(0, e.capacity - e.confirmed_count),
     pending: (statsByEdition[e.id] && statsByEdition[e.id].pending) || 0,

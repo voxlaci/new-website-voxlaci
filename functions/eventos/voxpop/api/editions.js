@@ -1,11 +1,12 @@
 // Public read-only endpoint: real-time availability per edition, no hardcoded numbers on the frontend.
-import { availableSeats, publicStatus } from "../../../_shared/voxpop.js";
+import { availableSeats, publicStatus, currentEditionPrices } from "../../../_shared/voxpop.js";
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=30" } });
 }
 
-function toPublic(edition) {
+function toPublic(row) {
+  const edition = currentEditionPrices(row);
   const available = availableSeats(edition);
   return {
     slug: edition.slug,

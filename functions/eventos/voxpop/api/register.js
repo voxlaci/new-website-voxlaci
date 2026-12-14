@@ -4,7 +4,7 @@
 // admin/update-status.js). Mirrors functions/eventos/stella/api/apply.js + RAMOS residency.
 import {
   sanitize, sendEmail, validateProofFile, FROM, VOXLACI_EMAIL,
-  generateVoxpopId, calcTotal, availableSeats, publicStatus,
+  generateVoxpopId, calcTotal, availableSeats, publicStatus, currentEditionPrices,
   registrationReceivedEmail, waitlistEmail, registrationInternalEmail,
 } from "../../../_shared/voxpop.js";
 
@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
 
   const language = formData.get("language") === "en" ? "en" : "pt";
   const editionSlug = sanitize(formData.get("edition_slug") || formData.get("city_slug"), 30);
-  const edition = await env.DB.prepare("SELECT * FROM voxpop_editions WHERE slug = ?").bind(editionSlug).first();
+  const edition = currentEditionPrices(await env.DB.prepare("SELECT * FROM voxpop_editions WHERE slug = ?").bind(editionSlug).first());
   if (!edition) return json({ ok: false, error: "invalid_edition" }, 400);
   if (!["open", "last_spots", "sold_out", "waitlist"].includes(edition.status)) {
     return json({ ok: false, error: "registrations_not_open" }, 400);

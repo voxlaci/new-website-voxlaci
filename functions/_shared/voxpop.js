@@ -57,6 +57,20 @@ export async function generateProposalId(db, id) {
   return voxpopId;
 }
 
+// Translate legacy edition tariffs consistently for public quotes and new registrations.
+// Existing registrations retain their recorded amounts.
+export function currentEditionPrices(edition) {
+  if (!edition) return edition;
+  const { price_individual_cents: individual, price_group_cents: group, dinner_addon_cents: dinner } = edition;
+  const currentBase = value => value === 9900 ? 12900 : value === 12400 ? 14900 : value;
+  return {
+    ...edition,
+    price_individual_cents: currentBase(individual),
+    price_group_cents: currentBase(group),
+    dinner_addon_cents: individual === 9900 && dinner === 2500 ? 2000 : dinner,
+  };
+}
+
 // Server-side authoritative price calculation — never trust client-submitted totals.
 export function calcTotal(edition, { participationType, numParticipants, dinnerSelected }) {
   const base = participationType === "group" && edition.price_group_cents
