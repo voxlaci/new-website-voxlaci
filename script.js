@@ -370,15 +370,15 @@ function applySiteLanguage() {
   const meta = languageMeta[language] || languageMeta.pt;
   document.title = meta.title;
   document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
-  document.querySelectorAll("[data-pt][data-en]").forEach(translateItem);
+  if (language === "pt") document.querySelectorAll("[data-pt][data-en]").forEach(translateItem);
   if (languageButton) languageButton.value = language;
 }
 applySiteLanguage();
-languageButton.addEventListener("change", () => {
-  language = supportedLanguages.includes(languageButton.value) ? languageButton.value : "pt";
-  applySiteLanguage();
-  if (voiceModeCopy?.[voiceMode] && !voiceBusy) setVoiceMode(voiceMode);
+languageButton?.addEventListener("change", () => {
+  const next = supportedLanguages.includes(languageButton.value) ? languageButton.value : "pt";
+  if (next !== language) location.assign((next === "pt" ? "/" : "/" + next + "/") + location.search + location.hash);
 });
+const homepageText = (message) => window.voxLaciHomepageCopy?.[message] || message;
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -450,7 +450,7 @@ document.querySelectorAll(".panel-open, .event-card, .project-card, .services-li
     const data = details[button.dataset.detail];
     if (!data) return;
     const eventPage = button.classList.contains("event-card") ? `eventos/#${button.dataset.detail}` : "#inscricao";
-    modalContent.innerHTML = `<p class="overline">${data.meta}</p><h2>${data.title}</h2><p>${data.body}</p><a class="pill primary modal-action" href="${eventPage}">${button.classList.contains("event-card") ? "Abrir informação do evento" : "Quero saber mais"}</a>`;
+    modalContent.innerHTML = `<p class="overline">${homepageText(data.meta)}</p><h2>${data.title}</h2><p>${homepageText(data.body)}</p><a class="pill primary modal-action" href="${eventPage}">${button.classList.contains("event-card") ? homepageText("Abrir informação do evento") : homepageText("Quero saber mais")}</a>`;
     modal.showModal();
     modalContent.querySelector(".modal-action").addEventListener("click", () => modal.close());
   });
@@ -463,7 +463,7 @@ modal.addEventListener("click", (event) => {
 document.querySelectorAll(".index-list button").forEach((button) => {
   button.addEventListener("click", () => {
     const [description, meta] = button.dataset.info.split("|");
-    modalContent.innerHTML = `<p class="overline">${meta}</p><h2>${button.querySelector("b").textContent}</h2><p>${description}</p><a class="pill primary" href="#participar">Falar com a VoxLaci</a>`;
+    modalContent.innerHTML = `<p class="overline">${meta}</p><h2>${button.querySelector("b").textContent}</h2><p>${description}</p><a class="pill primary" href="#participar">${homepageText("Falar com a VoxLaci")}</a>`;
     modal.showModal();
   });
 });
@@ -929,9 +929,9 @@ function setVoiceMode(mode) {
   voiceMode = mode;
   voiceSteps.forEach((step) => step.classList.toggle("active", step.dataset.voiceStep === mode));
   const copyIndex = language === "pt" ? 0 : 1;
-  voiceInstruction.textContent = voiceModeCopy[mode].instruction[copyIndex];
-  voiceTestButton.textContent = voiceModeCopy[mode].button[copyIndex];
-  voiceNote.textContent = mode === "speak" ? "voz" : "—";
+  voiceInstruction.textContent = window.voxLaciHomepageCopy ? homepageText(voiceModeCopy[mode].instruction[0]) : voiceModeCopy[mode].instruction[copyIndex];
+  voiceTestButton.textContent = window.voxLaciHomepageCopy ? homepageText(voiceModeCopy[mode].button[0]) : voiceModeCopy[mode].button[copyIndex];
+  voiceNote.textContent = mode === "speak" ? homepageText("voz") : "—";
   voiceResult.hidden = true;
   drawVoicePath([], mode === "follow");
 }
