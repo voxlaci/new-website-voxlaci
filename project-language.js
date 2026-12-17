@@ -12,7 +12,10 @@
     localStorage.setItem("voxlaci-project-lang", lang);
     document.querySelectorAll("[data-pt]").forEach((el) => {
       const value = el.getAttribute(`data-${lang}`) || el.getAttribute("data-en") || el.getAttribute("data-pt");
-      if (value) el.innerHTML = value;
+      if (!value) return;
+      const attribute = el.dataset.i18nAttr;
+      if (attribute === "alt" || attribute === "aria-label") el.setAttribute(attribute, value);
+      else el.innerHTML = value;
     });
     document.querySelectorAll("[data-set-lang]").forEach((button) => button.classList.toggle("active", button.dataset.setLang === lang));
     document.dispatchEvent(new CustomEvent("voxlaci:langchange", { detail: { lang } }));
