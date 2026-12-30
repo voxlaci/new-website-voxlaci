@@ -125,6 +125,16 @@ function summaryTable(lang, reg, edition) {
         ["Paid", `€${euros(reg.amount_paid_cents || 0)}`],
         ["Status", STATUS_LABELS.en[reg.status] || reg.status],
       ];
+  if (edition.slug === "porto" && edition.start_date && edition.end_date) {
+    const start = new Date(`${edition.start_date.slice(0, 10)}T00:00:00Z`);
+    const end = new Date(`${edition.end_date.slice(0, 10)}T00:00:00Z`);
+    if (Number.isFinite(+start) && Number.isFinite(+end) && start <= end) {
+      const dates = new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : "en-GB", {
+        dateStyle: "long", timeZone: "UTC",
+      }).formatRange(start, end);
+      rows.splice(2, 0, [lang === "pt" ? "Datas do festival" : "Festival dates", dates]);
+    }
+  }
   return `<table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:14px">
     ${rows.filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => `<tr><td style="padding:8px 12px;background:#f5f5f5;font-weight:700;width:40%">${esc(k)}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${esc(v)}</td></tr>`).join("")}
   </table>`;
