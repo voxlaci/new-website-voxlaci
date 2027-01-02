@@ -82,17 +82,30 @@
       <p><label><span data-pt="Repertório e breve apresentação do coro" data-en="Repertoire and short choir biography">Repertório e breve apresentação do coro</span><br><textarea name="repertoire" rows="4" maxlength="1200"></textarea></label></p>
         <p><label><span data-pt="Ligação para gravação ou vídeo" data-en="Recording or video link">Ligação para gravação ou vídeo</span><br><input name="recording" type="url" maxlength="500"></label></p>
       <p><label><span data-pt="Preferência de alojamento (apenas Residência Coral)" data-en="Accommodation preference (Choir Residency only)">Preferência de alojamento (apenas Residência Coral)</span><br><select name="accommodation">
-        <option value="" data-pt="Não indicado" data-en="Not specified">Não indicado</option>
-        <option value="shared" data-pt="Quarto partilhado" data-en="Shared room">Quarto partilhado</option>
-        <option value="single" data-pt="Quarto individual" data-en="Single room">Quarto individual</option>
-        <option value="mixed" data-pt="Ambos" data-en="Both">Ambos</option>
+        <option value="" data-pt="Selecione" data-en="Select" data-es="Seleccione" data-fr="Sélectionner" data-it="Selezionare" data-zh="请选择">Selecione</option>
+        <option value="shared" data-pt="Quarto partilhado" data-en="Shared room" data-es="Habitación compartida" data-fr="Chambre partagée" data-it="Camera condivisa" data-zh="合住房">Quarto partilhado</option>
+        <option value="single" data-pt="Quarto individual" data-en="Single room" data-es="Habitación individual" data-fr="Chambre individuelle" data-it="Camera singola" data-zh="单人房">Quarto individual</option>
+        <option value="mixed" data-pt="Quartos partilhados e individuais" data-en="Shared and single rooms" data-es="Habitaciones compartidas e individuales" data-fr="Chambres partagées et individuelles" data-it="Camere condivise e singole" data-zh="合住房和单人房">Quartos partilhados e individuais</option>
       </select></label></p>
+      <p id="janeiras-room-split" hidden><label><span data-pt="Número de coristas em quarto individual (os restantes ficam em quarto partilhado)" data-en="Singers in single rooms (the others use shared rooms)" data-es="Cantantes en habitación individual (el resto se aloja en habitaciones compartidas)" data-fr="Choristes en chambre individuelle (les autres en chambre partagée)" data-it="Coristi in camera singola (gli altri in camera condivisa)" data-zh="入住单人房的歌手人数（其余入住合住房）">Número de coristas em quarto individual (os restantes ficam em quarto partilhado)</span><br><input type="number" name="single_singers" min="1" step="1" disabled></label></p>
       <p><label><span data-pt="Outras necessidades: quartos, refeições, acessibilidade, transportes e requisitos técnicos" data-en="Other needs: rooms, meals, accessibility, transport and technical requirements">Outras necessidades: quartos, refeições, acessibilidade, transportes e requisitos técnicos</span><br><textarea name="notes" rows="4" maxlength="1800"></textarea></label></p>
     </fieldset>
     <p><label><input type="checkbox" name="consent" value="yes" required> <span data-pt="Consinto no tratamento dos meus dados para a gestão desta candidatura." data-en="I consent to my data being processed to manage this application.">Consinto no tratamento dos meus dados para a gestão desta candidatura.</span></label> <a href="/politica-de-privacidade/" data-pt="Política de privacidade" data-en="Privacy policy">Política de privacidade</a></p>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAFx8OaS0Lr7NNOyz" data-action="janeiras-2028"></div>
+    <div id="janeiras-estimate" class="fact-grid">
+      <div>
+        <b data-pt="Total estimado" data-en="Estimated total" data-es="Total estimado" data-fr="Total estimé" data-it="Totale stimato" data-zh="预计总额">Total estimado</b>
+        <output id="janeiras-total" aria-live="polite" aria-atomic="true">—</output>
+        <span id="janeiras-breakdown"></span>
+        <span data-pt="O cálculo inclui apenas os coristas indicados. Não é cobrado qualquer valor ao enviar a candidatura." data-en="The estimate covers only the singers listed. No payment is taken when submitting." data-es="El cálculo incluye solo a los cantantes indicados. No se cobra al enviar la solicitud." data-fr="L’estimation concerne uniquement les choristes indiqués. Aucun paiement à l’envoi de la candidature." data-it="Il calcolo riguarda solo i coristi indicati. L’invio della candidatura non comporta alcun addebito." data-zh="估算仅涵盖所填报的歌手。提交申请不会扣款。">O cálculo inclui apenas os coristas indicados. Não é cobrado qualquer valor ao enviar a candidatura.</span>
+      </div>
+    </div>
     <p><button class="button primary" type="submit" data-pt="Enviar candidatura" data-en="Submit application">Enviar candidatura</button></p>
   </form>
+  <div class="page-hero-actions" aria-label="Contactos">
+    <a class="button" href="mailto:info@voxlaci.com?subject=Festival%20das%20Janeiras%202027" data-pt="Informações por e-mail" data-en="Email enquiries" data-es="Información por correo" data-fr="Renseignements par e-mail" data-it="Informazioni via e-mail" data-zh="电子邮件咨询">Informações por e-mail</a> <a href="mailto:info@voxlaci.com">info@voxlaci.com</a>
+    <a class="button" href="https://wa.me/351925075186?text=Festival%20das%20Janeiras%202027" target="_blank" rel="noopener noreferrer">WhatsApp · +351 925 075 186</a>
+  </div>
 </section>
 <script>
 (() => {
@@ -100,6 +113,40 @@
   const mode = form.elements.mode;
   const day = form.elements.choir_day;
   const night = form.elements.extra_night;
+  const rooms = form.elements.accommodation;
+  const singles = form.elements.single_singers;
+  const singers = form.elements.singers;
+  const output = document.getElementById('janeiras-total');
+  const breakdown = document.getElementById('janeiras-breakdown');
+  const copy = {
+    pt:['Residência Coral','Noite extra','Choir Day'],
+    en:['Choir Residency','Extra night','Choir Day'],
+    es:['Residencia Coral','Noche adicional','Choir Day'],
+    fr:['Résidence chorale','Nuit supplémentaire','Choir Day'],
+    it:['Residenza corale','Notte aggiuntiva','Choir Day'],
+    zh:['合唱驻留','加住一晚','合唱日']
+  };
+  function estimate(hasDay, hasResidency) {
+    const n = Number(singers.value);
+    const single = rooms.value === 'single' ? n : rooms.value === 'mixed' ? Number(singles.value) : 0;
+    const days = day.value === 'both' ? 2 : day.value ? 1 : 0;
+    if (!mode.value || !singers.checkValidity() || (hasDay && !days)
+        || (hasResidency && (!rooms.value || (rooms.value === 'mixed' && !singles.checkValidity())))) {
+      output.value = '—';
+      breakdown.textContent = '';
+      return;
+    }
+    const shared = n - single;
+    const base = hasResidency ? shared * 249 + single * 309 : 0;
+    const extra = hasResidency && night.value ? (night.value === 'with_dinner'
+      ? shared * 95 + single * 125 : shared * 90 + single * 120) : 0;
+    const choir = hasDay ? n * days * 42 : 0;
+    const lang = document.documentElement.lang;
+    const labels = copy[lang] || copy.en;
+    const money = new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : lang, {style:'currency',currency:'EUR',maximumFractionDigits:0});
+    output.value = money.format(base + extra + choir);
+    breakdown.textContent = [base, extra, choir].map((value, i) => value ? labels[i] + ': ' + money.format(value) : '').filter(Boolean).join(' · ');
+  }
   function refresh() {
     const hasDay = ['choir_day','both'].includes(mode.value);
     const hasResidency = ['residency','both'].includes(mode.value);
@@ -108,8 +155,18 @@
     day.disabled = !hasDay;
     day.required = hasDay;
     night.disabled = !hasResidency;
+    rooms.disabled = !hasResidency;
+    rooms.required = hasResidency;
+    const mixed = hasResidency && rooms.value === 'mixed';
+    document.getElementById('janeiras-room-split').hidden = !mixed;
+    singles.disabled = !mixed;
+    singles.required = mixed;
+    singles.max = Math.max(0, Number(singers.value) - 1);
+    estimate(hasDay, hasResidency);
   }
-  mode.addEventListener('change', refresh);
+  form.addEventListener('change', refresh);
+  form.addEventListener('input', refresh);
+  document.addEventListener('voxlaci:langchange', refresh);
   window.addEventListener('pageshow', refresh);
   refresh();
 })();
