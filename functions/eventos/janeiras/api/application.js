@@ -40,11 +40,13 @@ export async function onRequestPost({ request, env }) {
   const repertoire = read("repertoire");
   const recording = read("recording");
   const accommodation = read("accommodation");
+  const singleSingers = read("single_singers");
   const notes = read("notes");
   if (!Object.hasOwn(modes, mode) || ![choir, country, city, conductor, contact, telephone].every(v => v && v.length <= 160)
       || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
       || !/^\d{2,5}$/.test(singers) || Number(singers) < 20 || read("consent") !== "yes"
       || !["", "shared", "single", "mixed"].includes(accommodation)
+      || (singleSingers && (!hasResidency || accommodation !== "mixed" || !/^\d{1,5}$/.test(singleSingers) || Number(singleSingers) < 1 || Number(singleSingers) >= Number(singers)))
       || repertoire.length > 1200 || recording.length > 500 || notes.length > 1800) return reply(400, invalid);
   if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY) return reply(503, unavailable);
   const token = read("cf-turnstile-response");
@@ -63,6 +65,7 @@ export async function onRequestPost({ request, env }) {
         `Modalidade / Option: ${modes[mode]}`, `Coro / Choir: ${choir}`, `Cidade e país / City and country: ${city}, ${country}`,
         `Maestro / Conductor: ${conductor}`, `Contacto / Contact: ${contact}`, `Email: ${email}`, `Telefone / Phone: ${telephone}`,
         `Coristas / Singers: ${singers}`, `Choir Day: ${days[choirDay] || "—"}`, `Noite extra / Extra night: ${nights[extraNight] || "—"}`, `Alojamento / Accommodation: ${accommodation || "—"}`,
+        ...(singleSingers ? [`Coristas em quarto individual / Singers in single rooms: ${singleSingers}`] : []),
         `Repertório / Repertoire: ${repertoire || "—"}`, `Gravação / Recording: ${recording || "—"}`, `Notas / Notes: ${notes || "—"}`,
       ].join("\n"),
     });
