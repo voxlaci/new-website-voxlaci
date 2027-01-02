@@ -26,9 +26,55 @@
     </article>
   </div>
   <div class="page-hero-actions">
-    <a class="button primary" href="mailto:info@voxlaci.com?subject=Festival%20das%20Janeiras%202028" data-pt="Manifestar interesse" data-en="Express interest" data-es="Manifestar interés" data-fr="Signaler votre intérêt" data-it="Manifestare interesse" data-zh="登记参与意向">Manifestar interesse</a>
+    <a class="button primary" href="#candidatura" data-pt="Candidatar o coro" data-en="Apply with your choir">Candidatar o coro</a>
+    <a class="button" href="mailto:info@voxlaci.com?subject=Festival%20das%20Janeiras%202028" data-pt="Manifestar interesse" data-en="Express interest" data-es="Manifestar interés" data-fr="Signaler votre intérêt" data-it="Manifestare interesse" data-zh="登记参与意向">Manifestar interesse</a>
   </div>
 </section>
+<section class="section white" id="candidatura">
+  <div class="section-head">
+    <h2 data-pt="Candidatura de coros · Janeiras 2028" data-en="Choir application · Janeiras 2028">Candidatura de coros · Janeiras 2028</h2>
+    <p><span data-pt="Escolha a modalidade. A organização analisa cada candidatura; o envio não confirma a participação, o alojamento nem implica pagamento." data-en="Choose an option. The team reviews each application; submission does not confirm participation or accommodation and no payment is taken.">Escolha a modalidade. A organização analisa cada candidatura; o envio não confirma a participação, o alojamento nem implica pagamento.</span></p>
+  </div>
+  <form method="post" action="/eventos/janeiras/api/application" style="max-width:760px">
+    <div hidden><label>Leave blank <input name="middle_name" tabindex="-1" autocomplete="off"></label></div>
+    <fieldset>
+      <legend><span data-pt="Modalidade e grupo" data-en="Participation and group">Modalidade e grupo</span></legend>
+      <p><label><span data-pt="Modalidade *" data-en="Option *">Modalidade *</span><br><select name="mode" required>
+        <option value="" data-pt="Selecione" data-en="Select">Selecione</option>
+        <option value="residency" data-pt="Residência Coral · 29 a 31 de janeiro de 2028" data-en="Choir Residency · 29–31 January 2028">Residência Coral · 29 a 31 de janeiro de 2028</option>
+        <option value="choir_day">Choir Day</option>
+        <option value="both" data-pt="Residência Coral e Choir Day" data-en="Choir Residency and Choir Day">Residência Coral e Choir Day</option>
+      </select></label></p>
+        <p><label><span data-pt="Nome do coro *" data-en="Choir name *">Nome do coro *</span><br><input name="choir" type="text" maxlength="160" required></label></p>
+        <p><label><span data-pt="País *" data-en="Country *">País *</span><br><input name="country" type="text" maxlength="160" required></label></p>
+        <p><label><span data-pt="Cidade *" data-en="City *">Cidade *</span><br><input name="city" type="text" maxlength="160" required></label></p>
+      <p><label><span data-pt="Número de coristas (mínimo 20) *" data-en="Number of singers (at least 20) *">Número de coristas (mínimo 20) *</span><br><input type="number" name="singers" min="20" max="99999" required></label></p>
+    </fieldset>
+    <fieldset>
+      <legend><span data-pt="Pessoa de contacto" data-en="Contact person">Pessoa de contacto</span></legend>
+        <p><label><span data-pt="Maestro/a *" data-en="Conductor *">Maestro/a *</span><br><input name="conductor" type="text" maxlength="160" required></label></p>
+        <p><label><span data-pt="Nome do representante *" data-en="Representative name *">Nome do representante *</span><br><input name="contact" type="text" maxlength="160" required></label></p>
+        <p><label><span data-pt="E-mail *" data-en="Email *">E-mail *</span><br><input name="email" type="email" maxlength="254" required></label></p>
+        <p><label><span data-pt="Telefone ou WhatsApp *" data-en="Telephone or WhatsApp *">Telefone ou WhatsApp *</span><br><input name="telephone" type="tel" maxlength="160" required></label></p>
+    </fieldset>
+    <fieldset>
+      <legend><span data-pt="Repertório e logística" data-en="Repertoire and logistics">Repertório e logística</span></legend>
+      <p><label><span data-pt="Repertório e breve apresentação do coro" data-en="Repertoire and short choir biography">Repertório e breve apresentação do coro</span><br><textarea name="repertoire" rows="4" maxlength="1200"></textarea></label></p>
+        <p><label><span data-pt="Ligação para gravação ou vídeo" data-en="Recording or video link">Ligação para gravação ou vídeo</span><br><input name="recording" type="url" maxlength="500"></label></p>
+      <p><label><span data-pt="Preferência de alojamento (apenas Residência Coral)" data-en="Accommodation preference (Choir Residency only)">Preferência de alojamento (apenas Residência Coral)</span><br><select name="accommodation">
+        <option value="" data-pt="Não indicado" data-en="Not specified">Não indicado</option>
+        <option value="shared" data-pt="Quarto partilhado" data-en="Shared room">Quarto partilhado</option>
+        <option value="single" data-pt="Quarto individual" data-en="Single room">Quarto individual</option>
+        <option value="mixed" data-pt="Ambos" data-en="Both">Ambos</option>
+      </select></label></p>
+      <p><label><span data-pt="Outras necessidades: quartos, refeições, acessibilidade, transportes e requisitos técnicos" data-en="Other needs: rooms, meals, accessibility, transport and technical requirements">Outras necessidades: quartos, refeições, acessibilidade, transportes e requisitos técnicos</span><br><textarea name="notes" rows="4" maxlength="1800"></textarea></label></p>
+    </fieldset>
+    <p><label><input type="checkbox" name="consent" value="yes" required> <span data-pt="Consinto no tratamento dos meus dados para a gestão desta candidatura." data-en="I consent to my data being processed to manage this application.">Consinto no tratamento dos meus dados para a gestão desta candidatura.</span></label> <a href="/politica-de-privacidade/" data-pt="Política de privacidade" data-en="Privacy policy">Política de privacidade</a></p>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFx8OaS0Lr7NNOyz" data-action="janeiras-2028"></div>
+    <p><button class="button primary" type="submit" data-pt="Enviar candidatura" data-en="Submit application">Enviar candidatura</button></p>
+  </form>
+</section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <section class="intro"><div><p class="eyebrow" data-pt="Visão geral" data-en="Overview" data-es="Visión general" data-fr="Vue d’ensemble" data-it="Visione generale" data-zh="概览">Visão geral</p><h2>Janeiras</h2></div><div class="intro-copy"><p data-pt="Encontro coral aberto à comunidade para cantar as Janeiras e celebrar o início do ano em Cascais." data-en="Singing tradition and beginning the year together." data-es="Cantar la tradición y comenzar el año en comunidad." data-fr="Chanter la tradition et commencer l’année ensemble." data-it="Cantare la tradizione e iniziare l’anno in comunità." data-zh="唱响传统，在社区中开启新年。">Encontro coral aberto à comunidade para cantar as Janeiras e celebrar o início do ano em Cascais.</p><div class="fact-grid"><div><b>Categoria</b><span>Tradição · Janeiro</span></div><div><b>Organização</b><span>VoxLaci</span></div><div><b>URL</b><span>/eventos/janeiras/</span></div></div></div></section>
 <section class="section white"><div class="benefits"><article><h3 data-pt="História e contexto" data-en="History and context" data-es="Historia y contexto" data-fr="Histoire et contexte" data-it="Storia e contesto" data-zh="历史与背景">História e contexto</h3><ul><li>As Janeiras são apresentadas na história como uma tradição coral celebrada em comunidade no concelho de Cascais.</li><li>A página histórica convida o público a cantar com a família e com a comunidade, mantendo viva uma tradição de início de ano.</li></ul></article><article><h3 data-pt="Programa e informações" data-en="Programme / information" data-es="Programa / información" data-fr="Programme / information" data-it="Programma / informazioni" data-zh="节目 / 信息">Programa e informações</h3><ul><li>Canto comunitário das Janeiras, habitualmente associado ao mês de janeiro.</li><li>Encontro pensado para aproximar famílias, cantores, amigos da VoxLaci e público local.</li></ul></article><article><h3 data-pt="Destinatários" data-en="Audience" data-es="Destinatarios" data-fr="Publics" data-it="Destinatari" data-zh="对象">Destinatários</h3><ul><li>Famílias e público local.</li><li>Comunidade VoxLaci.</li><li>Pessoas que queiram começar o ano a cantar em conjunto.</li></ul></article></div></section>
 <section class="section" id="memória"><div class="section-head"><p class="eyebrow" data-pt="Informação VoxLaci" data-en="History" data-es="Historia" data-fr="Histoire" data-it="Storia" data-zh="历史">Informação VoxLaci</p><h2>Janeiras</h2></div><div class="accordion"><details open><summary>Páginas relacionadas</summary><div class="ensemble-list"><a href="/eventos/janeiras/">/eventos/janeiras/ <span>→</span></a></div></details></div></section>
