@@ -1,0 +1,69 @@
+import { FROM, VOXLACI_EMAIL, sendEmail } from "../../../_shared/stella.js";
+
+const page = "/eventos/janeiras/";
+const modes = { residency: "Residência Coral / Choir Residency", choir_day: "Choir Day", both: "Residência Coral e Choir Day / Both" };
+
+function reply(status, message) {
+  return new Response(`<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Festival das Janeiras 2028</title><link rel="stylesheet" href="/subpage.css"><main class="section"><h1>Festival das Janeiras 2028</h1><p>${message}</p><a href="${page}#candidatura">Voltar / Back</a></main></html>`, {
+    status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+export async function onRequestPost({ request, env }) {
+  const invalid = "Verifique os campos obrigatórios e o mínimo de 20 coristas. / Check required fields and the minimum of 20 singers.";
+  const unavailable = "Não foi possível receber a candidatura. Contacte info@voxlaci.com. / Application could not be received. Contact info@voxlaci.com.";
+  const success = "Candidatura recebida. A organização entrará em contacto. / Application received. The team will contact you.";
+  if (!request.headers.get("Content-Type")?.startsWith("application/x-www-form-urlencoded")) return reply(400, invalid);
+  if (Number(request.headers.get("Content-Length")) > 16000) return reply(413, invalid);
+  const body = await request.text();
+  if (body.length > 16000) return reply(413, invalid);
+  const data = new URLSearchParams(body);
+  if (data.get("middle_name")) return reply(200, success);
+  const read = (key) => (data.get(key) || "").trim();
+  const mode = read("mode");
+  const choir = read("choir");
+  const country = read("country");
+  const city = read("city");
+  const conductor = read("conductor");
+  const contact = read("contact");
+  const email = read("email");
+  const telephone = read("telephone");
+  const singers = read("singers");
+  const repertoire = read("repertoire");
+  const recording = read("recording");
+  const accommodation = read("accommodation");
+  const notes = read("notes");
+  if (!Object.hasOwn(modes, mode) || ![choir, country, city, conductor, contact, telephone].every(v => v && v.length <= 160)
+      || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      || !/^\d{2,5}$/.test(singers) || Number(singers) < 20 || read("consent") !== "yes"
+      || !["", "shared", "single", "mixed"].includes(accommodation)
+      || repertoire.length > 1200 || recording.length > 500 || notes.length > 1800) return reply(400, invalid);
+  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY) return reply(503, unavailable);
+  const token = read("cf-turnstile-response");
+  const captcha = "Complete a verificação de segurança. / Complete the security check.";
+  if (!token || token.length > 2048) return reply(400, captcha);
+  try {
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token }),
+    });
+    const result = await response.json();
+    if (!result.success || !["voxlaci.com", "www.voxlaci.com"].includes(result.hostname)
+        || result.action !== "janeiras-2028") return reply(400, captcha);
+    await sendEmail(env.RESEND_API_KEY, {
+      from: FROM, to: [VOXLACI_EMAIL], reply_to: email, subject: "Janeiras 2028 · Nova candidatura / New application",
+      text: [
+        `Modalidade / Option: ${modes[mode]}`, `Coro / Choir: ${choir}`, `Cidade e país / City and country: ${city}, ${country}`,
+        `Maestro / Conductor: ${conductor}`, `Contacto / Contact: ${contact}`, `Email: ${email}`, `Telefone / Phone: ${telephone}`,
+        `Coristas / Singers: ${singers}`, `Alojamento / Accommodation: ${accommodation || "—"}`,
+        `Repertório / Repertoire: ${repertoire || "—"}`, `Gravação / Recording: ${recording || "—"}`, `Notas / Notes: ${notes || "—"}`,
+      ].join("\n"),
+    });
+  } catch { return reply(503, unavailable); }
+  try {
+    await sendEmail(env.RESEND_API_KEY, {
+      from: FROM, to: [email], reply_to: VOXLACI_EMAIL, subject: "Janeiras 2028 · Candidatura recebida / Application received",
+      text: `${success}\n\nA candidatura não constitui uma reserva confirmada. / The application is not a confirmed booking.`,
+    });
+  } catch { /* The team has already received the application. */ }
+  return reply(200, success);
+}
