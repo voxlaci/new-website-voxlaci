@@ -10,7 +10,7 @@ function reply(status, message) {
 }
 
 export async function onRequestPost({ request, env }) {
-  const invalid = "Verifique os campos obrigatórios e o mínimo de 20 coristas. / Check required fields and the minimum of 20 singers.";
+  const invalid = "Verifique os campos obrigatórios, os dias do Choir Day e o mínimo de 20 coristas. / Check required fields, Choir Day dates and the minimum of 20 singers.";
   const unavailable = "Não foi possível receber a candidatura. Contacte info@voxlaci.com. / Application could not be received. Contact info@voxlaci.com.";
   const success = "Candidatura recebida. A organização entrará em contacto. / Application received. The team will contact you.";
   if (!request.headers.get("Content-Type")?.startsWith("application/x-www-form-urlencoded")) return reply(400, invalid);
@@ -21,6 +21,14 @@ export async function onRequestPost({ request, env }) {
   if (data.get("middle_name")) return reply(200, success);
   const read = (key) => (data.get(key) || "").trim();
   const mode = read("mode");
+  const choirDay = read("choir_day");
+  const extraNight = read("extra_night");
+  const hasDay = mode === "choir_day" || mode === "both";
+  const hasResidency = mode === "residency" || mode === "both";
+  const days = { "2027-01-30": "30 January 2027", "2027-01-31": "31 January 2027", both: "30 and 31 January 2027" };
+  const nights = { without_dinner: "31 January–1 February 2027, without dinner", with_dinner: "31 January–1 February 2027, with dinner" };
+  if ((hasDay && !Object.hasOwn(days, choirDay)) || (!hasDay && choirDay)
+      || (extraNight && (!hasResidency || !Object.hasOwn(nights, extraNight)))) return reply(400, invalid);
   const choir = read("choir");
   const country = read("country");
   const city = read("city");
@@ -54,7 +62,7 @@ export async function onRequestPost({ request, env }) {
       text: [
         `Modalidade / Option: ${modes[mode]}`, `Coro / Choir: ${choir}`, `Cidade e país / City and country: ${city}, ${country}`,
         `Maestro / Conductor: ${conductor}`, `Contacto / Contact: ${contact}`, `Email: ${email}`, `Telefone / Phone: ${telephone}`,
-        `Coristas / Singers: ${singers}`, `Alojamento / Accommodation: ${accommodation || "—"}`,
+        `Coristas / Singers: ${singers}`, `Choir Day: ${days[choirDay] || "—"}`, `Noite extra / Extra night: ${nights[extraNight] || "—"}`, `Alojamento / Accommodation: ${accommodation || "—"}`,
         `Repertório / Repertoire: ${repertoire || "—"}`, `Gravação / Recording: ${recording || "—"}`, `Notas / Notes: ${notes || "—"}`,
       ].join("\n"),
     });
@@ -62,7 +70,7 @@ export async function onRequestPost({ request, env }) {
   try {
     await sendEmail(env.RESEND_API_KEY, {
       from: FROM, to: [email], reply_to: VOXLACI_EMAIL, subject: "Janeiras 2027 · Candidatura recebida / Application received",
-      text: `${success}\n\nA candidatura não constitui uma reserva confirmada. / The application is not a confirmed booking.`,
+      text: `${success}\n\nChoir Day: ${days[choirDay] || "—"}\nNoite extra / Extra night: ${nights[extraNight] || "—"}\n\nA candidatura não constitui uma reserva confirmada. / The application is not a confirmed booking.`,
     });
   } catch { /* The team has already received the application. */ }
   return reply(200, success);
