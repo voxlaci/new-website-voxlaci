@@ -1,10 +1,10 @@
 import { FROM, VOXLACI_EMAIL, sendEmail } from "../../../_shared/stella.js";
 
 const page = "/eventos/janeiras/";
-const modes = { residency: "Residência Coral / Choir Residency", choir_day: "Choir Day", both: "Residência Coral e Choir Day / Both" };
+const modes = { residency: "Residência Coral / Choir Residency (29–31 January 2027)", choir_day: "Choir Day (30–31 January 2027)", both: "Residência Coral / Choir Residency (29–31 January 2027) + Choir Day (30–31 January 2027)" };
 
 function reply(status, message) {
-  return new Response(`<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Festival das Janeiras 2028</title><link rel="stylesheet" href="/subpage.css"><main class="section"><h1>Festival das Janeiras 2028</h1><p>${message}</p><a href="${page}#candidatura">Voltar / Back</a></main></html>`, {
+  return new Response(`<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Festival das Janeiras 2027</title><link rel="stylesheet" href="/subpage.css"><main class="section"><h1>Festival das Janeiras 2027</h1><p>${message}</p><a href="${page}#candidatura">Voltar / Back</a></main></html>`, {
     status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env }) {
     if (!result.success || !["voxlaci.com", "www.voxlaci.com"].includes(result.hostname)
         || result.action !== "janeiras-2028") return reply(400, captcha);
     await sendEmail(env.RESEND_API_KEY, {
-      from: FROM, to: [VOXLACI_EMAIL], reply_to: email, subject: "Janeiras 2028 · Nova candidatura / New application",
+      from: FROM, to: [VOXLACI_EMAIL], reply_to: email, subject: "Janeiras 2027 · Nova candidatura / New application",
       text: [
         `Modalidade / Option: ${modes[mode]}`, `Coro / Choir: ${choir}`, `Cidade e país / City and country: ${city}, ${country}`,
         `Maestro / Conductor: ${conductor}`, `Contacto / Contact: ${contact}`, `Email: ${email}`, `Telefone / Phone: ${telephone}`,
@@ -61,7 +61,7 @@ export async function onRequestPost({ request, env }) {
   } catch { return reply(503, unavailable); }
   try {
     await sendEmail(env.RESEND_API_KEY, {
-      from: FROM, to: [email], reply_to: VOXLACI_EMAIL, subject: "Janeiras 2028 · Candidatura recebida / Application received",
+      from: FROM, to: [email], reply_to: VOXLACI_EMAIL, subject: "Janeiras 2027 · Candidatura recebida / Application received",
       text: `${success}\n\nA candidatura não constitui uma reserva confirmada. / The application is not a confirmed booking.`,
     });
   } catch { /* The team has already received the application. */ }
